@@ -6,7 +6,9 @@ Make a title from two words, recut an interview without losing a sentence, or fi
 
 [![A record spins, a shadow shelters a bird, and a school of fish forms a whale.](https://raw.githubusercontent.com/xsourabhsharma/remotion-marketing-video-skill/gh-pages/preview.gif)](https://xsourabhsharma.github.io/remotion-marketing-video-skill/)
 
-[Watch all 15 short films](https://xsourabhsharma.github.io/remotion-marketing-video-skill/) or jump straight to [Echo](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=echo), [A Soft Spot](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=a-soft-spot), [Shoal](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=shoal) or [What Can Zero Tell Us?](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=zero). Pick a film to play it, download the MP4 or open the guide behind the shot.
+[Watch all 19 films](https://xsourabhsharma.github.io/remotion-marketing-video-skill/) · [ChatGPT Design in Blender](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=design-blender) · [JavaScript version](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=design-js) · [My AI/ML intro](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=sourabh) · [My name in two views](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=name-turn)
+
+Both ChatGPT Design films are unofficial concepts. Pick a film to watch with captions, download its MP4 or open the guide behind the shot.
 
 ## Install
 
