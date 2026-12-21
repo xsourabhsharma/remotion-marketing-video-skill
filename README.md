@@ -2,9 +2,11 @@
 
 Make a title from two words, recut an interview without losing a sentence, or find the frame where a transition breaks. Give your coding agent a brief, a clip or a Remotion project.
 
-[![Orange strips spell OPEN. The same strips turn a quarter turn and spell LATE in blue.](references/word-turn.svg)](references/examples.md#two-words-one-sculpture)
+**[Watch the 26-second reel with sound](https://xsourabhsharma.github.io/remotion-marketing-video-skill/)** · [Open the MP4](https://xsourabhsharma.github.io/remotion-marketing-video-skill/films/reel.mp4) · [Captions](https://xsourabhsharma.github.io/remotion-marketing-video-skill/captions/reel.vtt)
 
-**One object, two words.** Look at the ends of the orange strips as they turn. The blue faces already spell LATE. [How the shot works](references/examples.md#two-words-one-sculpture)
+[![A record spins, a shadow shelters a bird, and a school of fish forms a whale.](https://raw.githubusercontent.com/xsourabhsharma/remotion-marketing-video-skill/gh-pages/preview.gif)](https://xsourabhsharma.github.io/remotion-marketing-video-skill/)
+
+[Watch all 15 short films](https://xsourabhsharma.github.io/remotion-marketing-video-skill/) or jump straight to [Echo](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=echo), [A Soft Spot](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=a-soft-spot), [Shoal](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=shoal) or [What Can Zero Tell Us?](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=zero). Pick a film to play it, download the MP4 or open the guide behind the shot.
 
 ## Install
 
@@ -14,9 +16,17 @@ npx skills add xsourabhsharma/remotion-marketing-video-skill
 
 Use the name `remotion-marketing-video` in your prompt. Add `-a codex` or `-a claude-code` to the install command to choose an agent. Run `npx skills list` to find the installed folder. [View on skills.sh](https://skills.sh/xsourabhsharma/remotion-marketing-video-skill)
 
+The films live on a separate branch. For a small local checkout with just the skill, clone only `master`.
+
+```bash
+git clone --depth 1 --single-branch --branch master https://github.com/xsourabhsharma/remotion-marketing-video-skill.git remotion-marketing-video
+```
+
 For a manual install, put this folder under your agent's skills directory as `remotion-marketing-video/`. Keep [SKILL.md](SKILL.md), the guides, examples and scripts together.
 
 ## Try a shot
+
+**One object, two words.** In [Open Late](references/word-turn.svg), a stack of orange strips turns to reveal a second word on its blue edges. [Watch the 16-second film](https://xsourabhsharma.github.io/remotion-marketing-video-skill/?film=word-turn) · [How the shot works](references/examples.md#two-words-one-sculpture)
 
 Paste this into your agent from a [Remotion project](references/project_setup.md).
 
