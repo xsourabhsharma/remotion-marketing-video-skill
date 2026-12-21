@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Watch the 26-second reel and 15 short films made for Remotion Video Skill. Play a film, download the MP4 or open the guide behind the shot.">
+<meta property="og:image" content="https://xsourabhsharma.github.io/remotion-marketing-video-skill/posters/reel.jpg">
+<meta property="og:title" content="Remotion Video Skill | Short films">
+<title>The reel | Remotion Video Skill</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="films.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path fill="currentColor" d="M0 1h8l9 14-9 14H0l9-14zm12 0h8l9 14-9 14h-8l9-14zm12 0h3l9 14-9 14h-3l9-14z"/></svg>Remotion Video Skill</a>
+<a class="source" href="https://github.com/xsourabhsharma/remotion-marketing-video-skill">GitHub <span aria-hidden="true">&#8599;</span></a></header>
+<main>
+<section aria-label="Video player">
+<div class="stage">
+<video id="film" width="1280" height="720" aria-label="The reel" controls playsinline preload="metadata" poster="posters/reel.jpg" src="films/reel.mp4">
+<track kind="captions" label="English" srclang="en" src="captions/reel.vtt">
+<a href="films/reel.mp4">Open the reel</a>
+</video>
+<button id="play" type="button" hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M1 1v16l14-8z"/></svg><span>Play reel</span></button>
+</div>
+<p id="failure" hidden role="alert">Playback stopped. Try opening the MP4 directly.</p>
+<div class="heading"><h1 tabindex="-1">The reel</h1><span id="length">0:26</span></div>
+<p id="about">A record starts spinning. A school of fish turns into a whale. Keep an eye on the little yellow one.</p>
+<div class="links"><a href="films/reel.mp4" id="mp4" download>Download MP4 <span aria-hidden="true">&#8595;</span></a><a id="guide" href="https://github.com/xsourabhsharma/remotion-marketing-video-skill/blob/master/references/examples.md">Open the guide <span aria-hidden="true">&#8599;</span></a><a href="captions/reel.vtt" id="subs" download>Captions</a></div>
+</section>
+<nav aria-label="Film library">
+<div class="library"><h2>All films</h2><span id="count">01 / 16</span></div>
+<div class="list"><a class="entry" href="films/reel.mp4" data-film="reel" data-about="A record starts spinning. A school of fish turns into a whale. Keep an eye on the little yellow one." data-guide="references/examples.md" aria-current="true">
+  <img alt="" src="posters/reel.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>The reel</strong><small>Ten cuts</small></span><time>0:26</time>
+</a>
+<a class="entry" href="films/echo.mp4" data-film="echo" data-about="A record sleeve unfolds into a player. The ripples follow the music you hear." data-guide="examples/Press.tsx">
+  <img alt="" src="posters/echo.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Echo</strong><small>Product design</small></span><time>0:24</time>
+</a>
+<a class="entry" href="films/orro.mp4" data-film="orro" data-about="A blood orange rolls into frame. Follow its curve all the way to the rim of the can." data-guide="references/product_showcase.md">
+  <img alt="" src="posters/orro.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>ORRO</strong><small>Vertical ad</small></span><time>0:15</time>
+</a>
+<a class="entry" href="films/a-soft-spot.mp4" data-film="a-soft-spot" data-about="A little bird gets caught in the rain. Its shadow has an idea." data-guide="references/shot_direction.md">
+  <img alt="" src="posters/a-soft-spot.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>A Soft Spot</strong><small>Character animation</small></span><time>0:18</time>
+</a>
+<a class="entry" href="films/word-turn.mp4" data-film="word-turn" data-about="Look at the ends of the orange strips. A second word is hiding in plain sight." data-guide="references/examples.md#two-words-one-sculpture">
+  <img alt="" src="posters/word-turn.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Open Late</strong><small>Kinetic type</small></span><time>0:16</time>
+</a>
+<a class="entry" href="films/shoal.mp4" data-film="shoal" data-about="One yellow fish takes a different path. Watch the empty water around it change shape." data-guide="examples/Shoal.ts">
+  <img alt="" src="posters/shoal.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Shoal</strong><small>Underwater animation</small></span><time>0:13</time>
+</a>
+<a class="entry" href="films/music-box.mp4" data-film="music-box" data-about="Seven pins strike seven notes. Listen for the melody again when the thread crosses the line." data-guide="examples/MusicBoxArt.ts">
+  <img alt="" src="posters/music-box.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>A Music Box for Riemann</strong><small>Mechanical animation</small></span><time>0:36</time>
+</a>
+<a class="entry" href="films/500-seconds.mp4" data-film="500-seconds" data-about="Five hundred tiles count the trip from the Sun to Earth. The ticking stops just before the light arrives." data-guide="examples/LightArt.ts">
+  <img alt="" src="posters/500-seconds.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>500 Seconds</strong><small>Science film</small></span><time>0:48</time>
+</a>
+<a class="entry" href="films/push-pull.mp4" data-film="push-pull" data-about="Letters stretch and fold like cloth. Try following a single line through the turn." data-guide="examples/TypeAct.tsx">
+  <img alt="" src="posters/push-pull.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Push / Pull</strong><small>Kinetic type</small></span><time>0:18</time>
+</a>
+<a class="entry" href="films/hidden-square.mp4" data-film="hidden-square" data-about="Five cubes come apart. Each of the 225 blocks has a destination in the square." data-guide="examples/CubeMap.ts">
+  <img alt="" src="posters/hidden-square.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>The Hidden Square</strong><small>Visual proof</small></span><time>0:44</time>
+</a>
+<a class="entry" href="films/zero.mp4" data-film="zero" data-about="Listen for seven chimes, then follow a point on a curve. Two questions turn on what a zero means." data-guide="references/examples.md#teaching-films">
+  <img alt="" src="posters/zero.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>What Can Zero Tell Us?</strong><small>Narrated explainer</small></span><time>1:44</time>
+</a>
+<a class="entry" href="films/cadence.mp4" data-film="cadence" data-about="Two gears share a single beat. Count the smaller accents before they meet again." data-guide="examples/Cadence.tsx">
+  <img alt="" src="posters/cadence.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Cadence</strong><small>Mechanical loop</small></span><time>0:06</time>
+</a>
+<a class="entry" href="films/reply.mp4" data-film="reply" data-about="A lighthouse sweeps the water. Somewhere in the dark, a boat replies." data-guide="examples/Reply.tsx">
+  <img alt="" src="posters/reply.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Reply</strong><small>Short story</small></span><time>0:14</time>
+</a>
+<a class="entry" href="films/pausecut.mp4" data-film="pausecut" data-about="Keep your eye on two peaks in the waveform as the silence between them disappears." data-guide="examples/PauseCut.tsx">
+  <img alt="" src="posters/pausecut.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Pausecut</strong><small>Product demo</small></span><time>0:08</time>
+</a>
+<a class="entry" href="films/offset.mp4" data-film="offset" data-about="Three printing plates slide through each other. Watch the edges of the letters as the inks meet." data-guide="examples/Offset.tsx">
+  <img alt="" src="posters/offset.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Offset</strong><small>Print animation</small></span><time>0:08</time>
+</a>
+<a class="entry" href="films/umbra.mp4" data-film="umbra" data-about="A thin line of light opens into a disc. The title arrives just after the brightest moment." data-guide="examples/Umbra.tsx">
+  <img alt="" src="posters/umbra.jpg" width="112" height="66" decoding="async" loading="lazy">
+  <span><strong>Umbra</strong><small>Title design</small></span><time>0:09</time>
+</a></div>
+</nav>
+</main>
+<footer>
+<details><summary>About the films and source material</summary>
+<p>The product designs are independent concepts. The music and sound effects were written for these films. These viewing copies are separate from the MIT license for the code.</p>
+<p>500 Seconds uses NASA imagery from the <a href="https://svs.gsfc.nasa.gov/14126/">Solar Dynamics Observatory</a>, the <a href="https://svs.gsfc.nasa.gov/5570/">Scientific Visualization Studio</a> and <a href="https://svs.gsfc.nasa.gov/30180/">ISS Expedition 28</a>. Blue Marble data courtesy of Reto Stockli, NASA/GSFC. The shots were recorded on different dates.</p>
+<p>The music box uses heights from <a href="https://www.lmfdb.org/zeros/zeta/">LMFDB</a>. The narration in What Can Zero Tell Us? uses the <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> synthetic voice. The film discusses a <a href="https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture">December 2026 preprint</a> about rank. The full conjecture also asks about the leading coefficient.</p>
+</details>
+</footer>
+</body>
+</html>
