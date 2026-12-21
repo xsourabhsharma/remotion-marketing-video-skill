@@ -1,122 +1,40 @@
-# Production Workflow Reference
+# From a brief to a cut
 
-Use this file when the user asks for a new video, a major edit, a motion graphics piece, a marketing video, or an unclear "make this better" request. The goal is to make the agent behave like a producer, editor, and motion designer before it behaves like a renderer.
+## Read the material first
 
-## First Move
+For a new film, finish this sentence in your own words. "By the end, [viewer] should [feel, understand or do something] because they saw or heard [specific moment]." For a repair, identify the failing time range and what must stay unchanged. Respect a request for ideas, a treatment, an editable timeline, a preview or a finished file.
 
-Classify the job:
+Inventory only what affects decisions. Check source resolution, rotation, frame rate, duration, audio and rights. Separate cuttable material from inspiration. Use paths relative to the target project. Protect private footage, faces, screens and transcripts. Do not send media to outside services without permission.
 
-- New video from scratch
-- Edit existing footage
-- Product or UI demo
-- Motion graphics explainer
-- Social short or ad
-- Captions/subtitles
-- Audio mix or voiceover-led edit
-- Render/debug/export task
+| If this is missing | Continue with | Ask when |
+| --- | --- | --- |
+| Duration or aspect | Use the destination or existing composition. For an unspecified short demo, try 15 seconds at 30 fps and 16:9. | A fixed placement, narration length or delivery contract would change the edit. |
+| Style | Infer it from the subject. Test a single frame or small moving passage. | Two directions would tell meaningfully different stories. |
+| Product media | Make a clearly identified concept sketch, or storyboard the real shot. | Exact UI or proof is essential. |
+| Interview, song or footage | Plan coverage, subtitle placement and a tentative sequence. | The actual cut, words or synchronization depend on the source. |
+| Audio direction | Use available production sound. A muted social demo can use visual cues alone. | A specific voice, licensed track or paid service is essential. |
 
-Then decide what must be researched before building: current platform specs, Remotion package/API docs, brand/product context, examples in the user's niche, licensing needs, or video style references.
+## Build an inexpensive first version
 
-## Creative Brief
+For a sequence of original shots, sketch the image before and after each action. For footage use a [source and timeline edit list](footage_editing.md). For narration cut a listening pass first. Keep source and program time distinct. Mark time in seconds or frames consistently, with the end excluded.
 
-Write a compact brief before coding:
+Example for an eight-second concept called Pausecut, at 30 fps. The numbers describe the fictional selection, not measured savings.
 
-```md
-Objective:
-Audience:
-Platform:
-Duration:
-Aspect ratio:
-Core message:
-Hook:
-Story beats:
-Visual style:
-Motion language:
-Audio plan:
-Assets available:
-Assets missing:
-Risks:
-Acceptance checks:
-```
-
-Use concrete defaults when the user is unsure, but mark assumptions clearly. Do not stall on preferences that can be adjusted in preview.
-
-## Questions to Ask
-
-Ask only for missing information that blocks a good result:
-
-- What is the video for: ad, launch, tutorial, social clip, explainer, demo, presentation, or internal use?
-- Who is watching, and what should they do after watching?
-- What platform and aspect ratio should be targeted?
-- What must appear on screen: product UI, person, logo, footage, captions, metrics, CTA, legal text?
-- Are there brand colors, fonts, tone rules, or style references?
-- Are there user-provided assets or should the agent generate/code placeholders?
-- Is voiceover, music, SFX, or silent caption-first playback expected?
-- Where should the final approved render be saved?
-
-If the user has no assets, offer a code-first mock, generated imagery, or a clear asset request list. If the user's requested video depends on a real product, do not fake exact UI claims without labeling them as mock visuals.
-
-## Asset Inventory
-
-Create an inventory table:
-
-| Asset | Status | Location | Notes |
+| Output frames | Focus and change | Audio | Review question |
 | --- | --- | --- | --- |
-| Logo | provided/missing/generated | `public/logo.svg` | transparent preferred |
-| UI screenshot | provided/missing/mock | `public/screens/main.png` | 1920px wide minimum |
-| Footage | provided/missing | `public/footage/source.mp4` | trim points needed |
-| Voiceover | provided/generated/missing | `public/audio/voiceover.wav` | transcript needed |
-| Music/SFX | provided/licensed/missing | `public/audio/` | license required |
-| Captions | provided/generated | `src/data/transcript.json` | word timings preferred |
+| [0, 60) | A 2.4 s gap splits a waveform. A control responds. | A short motif breaks off. | Can a phone viewer locate the gap? |
+| [60, 106) | Two handles close. The duration settles at 0.3 s. | Contact, a short sweep and a stop. | Does the number agree with the geometry? |
+| [106, 165) | An accent follows playback across the same peaks. | The opening phrase finds its answer. | Can the viewer recognize both sides of the edit? |
+| [165, 240) | The accent fills the frame and the name holds. | A brief chord resolves. | Does the ending remain readable after a loop? |
 
-Store media only in the target Remotion project. Keep this skill repository text-only.
+For a different type of film the same table can describe a face reacting to a line, a climber reaching a hold or a chart revealing an exception. The printed plan should be as short as the decision it supports.
 
-## Plan Before Editing
+## Revise with intent
 
-For motion graphics and product videos, write a beat sheet. For real footage, write an edit decision list.
+- "Too slow" might mean a late first result, repeated information or a long hold. Scrub to where the viewer learns something new. Remove a redundant beat before accelerating all motion.
+- "Feels like slides" often means the viewer has to find a new focal point every time. Keep a subject, direction or sound through one cut. Test against a plain cut.
+- "Too much" calls for ranking. Temporarily mute decorative layers, score and camera. Add back only what clarifies or changes the feeling.
+- "More cinematic" needs a choice of perspective and timing. Try a restricted view that widens after the sound changes. A fixed camera on a reaction can be equally effective.
+- "Do exactly this edit" calls for restraint. Keep the brief, style, delivery settings and all unaffected ranges intact.
 
-Beat sheet fields:
-
-- `id`
-- `startFrame`
-- `durationInFrames`
-- `narrativeGoal`
-- `visual`
-- `motion`
-- `audio`
-- `assetRefs`
-
-Edit decision list fields:
-
-- source file
-- in/out timestamps
-- target scene
-- transition
-- crop/reframe
-- caption text
-- audio treatment
-
-## Build Order
-
-1. Set project structure and package versions.
-2. Create design tokens and composition metadata.
-3. Build still frames for each major beat.
-4. Add motion choreography.
-5. Add footage, captions, and audio.
-6. Start Remotion Studio for localhost preview.
-7. Inspect in browser and fix visible issues.
-8. Ask the user for review.
-9. Make revisions.
-10. Render final only after explicit approval and output path confirmation.
-
-## Approval Gate
-
-Do not render the complete final video until the user approves the preview. It is acceptable to render stills or short ranges for QA. When ready for approval, give the user:
-
-- Local Studio URL
-- Composition name
-- Frames or timestamps checked
-- Known limitations
-- Proposed final render path
-- Exact render command that will be run after approval
-
+For a review, provide the cut or working preview, what changed at specific moments and any unresolved source, rights or export limitations. Follow the [review guide](preview_approval_loop.md).

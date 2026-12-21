@@ -1,107 +1,51 @@
 ---
 name: remotion-marketing-video
-description: "Create premium marketing videos using Remotion and React, including product demos, SaaS promos, UI walkthroughs, and social ads."
+description: "Direct, create, edit, critique and render video with Remotion and React, from a reference clip, script, brief, footage or existing project. Use for animation, 3D with or without Blender, product demos, film edits, shorts, explainers, interviews, music, sound design, captions, editor handoff and export QA."
 ---
 
-# Remotion Marketing Video
+# Remotion video direction and editing
 
-Create premium Remotion-based marketing videos with React, code-first animation, and deterministic frame timing. Use this skill to plan, build, preview, revise, and render product demos, SaaS promos, UI walkthroughs, launch videos, social ads, explainers, captioned clips, and motion graphics for software products.
+Start with what the viewer should notice. If the request is for a small repair, preserve the rest of the cut and check the changed passage in context.
 
-The skill focuses on video production workflow, story structure, scene choreography, visual design systems, asset handling, browser/Studio preview, and render QA. Keep media assets in the target Remotion project, not in this skill repository.
+Open only the guide that fits the job. Resolve helper paths from this skill's directory. Run generators in the user's trusted project and write to a fresh destination. Keep the installed folder separate from the working project.
 
-## When To Use This Skill
+## Pick the smallest useful workflow
 
-Use this skill when the user asks to:
+| User wants | Start here | Stop when |
+| --- | --- | --- |
+| Ideas, script, storyboard or critique | [Brief and shot planning](references/production_workflow.md) | Deliver the requested plan or timecoded notes. Leave project files alone for a review. |
+| "Like this clip" or an uncertain style | [Reference direction](references/reference_direction.md) | Identify the moment that carries the idea. Apply it to original footage or graphics in the requested format. |
+| A new video | [Choose an approach by genre](references/video_editing_modes.md) | A playable draft makes the intended idea or emotion clear. Follow the review and export request below. |
+| A tighter cut, montage, reframe or repair | [Footage editing](references/footage_editing.md) | Check the changed range with its neighbors. Preserve approved footage, sound, props and timing outside the request. |
+| An SRT after a cut or speed change | [Map the audible ranges](references/audio.md#move-phrases-with-a-recut) with [retime-captions](scripts/retime-captions.mjs) | Return the requested sidecar and flag partial words. Preserve the original recording. |
+| A two-word title that changes with viewpoint | [Word Turn](references/examples.md#two-words-one-sculpture) | Check both readings, the midpoint, exact spelling and the sound of the stop. |
+| A suspect export | [Check the file](scripts/audit-export.mjs) and [sample the cut](scripts/review-video.mjs) | Report measured values separately from what you saw or heard. |
+| Just audio, debugging or delivery | Use the relevant guide below | Solve that task directly. Skip the full creative intake. |
 
-- Create a Remotion marketing video, product demo, SaaS promo, launch video, app showcase, or UI walkthrough.
-- Turn screenshots, screen recordings, product copy, a landing page, or a Figma/app concept into a scripted video.
-- Build motion graphics, kinetic typography, captions, cursor animations, social ads, or explainer scenes with React.
-- Improve or debug an existing Remotion video, including timing, composition, preview, rendering, or export quality.
-- Plan video structure before implementation, including hooks, beats, transitions, aspect ratios, and asset requirements.
+For a hybrid job, use [tool choice and handoff](references/tool_choice.md). For an unfamiliar subject, consult one relevant [worked example](references/worked_briefs.md) and substitute the actual material.
 
-Do not use this skill for unrelated video editing tasks that do not involve Remotion, React, code-generated graphics, or marketing/product storytelling.
+For character acting, tactile objects or a reveal, try [shot direction](references/shot_direction.md). For an ambitious reference-led film, use the [creator studies](references/creator_studies.md) to test a specific technique. For expressive type, cuts on matching forms and convincing materials, use [physical typography](references/physical_typography.md). For a process, proof, map or data story, see [animated explainers](references/animated_explainers.md). If viewers need to follow a difficult idea, use [teaching with motion](references/teach_with_motion.md) to connect each unfamiliar term to a visible action.
 
-## Core Workflow
+## Direct the cut
 
-1. Clarify the video goal.
-   Identify product, audience, platform, duration, aspect ratio, CTA, available assets, missing assets, brand style, and final output path.
+1. **Inspect what exists.** Read the brief, project, source clips and available brand or story material. Note the viewer, destination, length, frame shape, audio, required moments and rights. Infer reversible defaults. Ask only when something consequential is missing, such as the only recording of an interview.
+2. **Choose what sets the timing.** Start with the words for dialogue, the action for demonstrations, the phrase for music, the change of information for explainers, or the emotional turn for fiction. For an open brief, use [story editing](references/story_editing.md). Compare two different points of view or reveals. Choose the one that needs this specific subject. Avoid adding a sales hook, dashboard, logo or CTA by habit.
+3. **Block the hardest passage first.** Name its focus, action, consequence, duration and sound. Test the important frames or a rough timed cut before polishing. For ambitious motion, prove the hardest transformation at its midpoint and after it settles. When the budget or device is limited, test the smallest range that could invalidate the idea. Keep one recognizable detail moving through it. A strong transition can come from carrying a gesture, shape or sound through the cut. A direct cut often reads best.
+4. **Build on a deterministic timeline.** Use the project's package manager and conventions. Derive motion from frame, fps and seeded data. Keep editable shots and source media separate. Store local project media under its own `public/` with `staticFile()`. Keep originals intact and private information out of shared frames.
+5. **Watch, diagnose and revise.** Check the start, the busiest frame, both sides of each risky edit and the end. Review at normal speed and delivery size. Try sound alone for dialogue or music, and muted playback for visual clarity. Fix the weakest moment and check it again. If it still feels generic, change the premise, order or point of view before adding effects. Use [creative review](references/creative_review.md) for an open-ended revision.
 
-2. Produce a short creative brief before coding.
-   Include objective, target viewer, hook, story beats, visual style, motion language, asset inventory, audio/caption plan, risks, and acceptance criteria.
+For a showcase, identify what the viewer learns from each beat. Give viewers time to make a prediction and watch it pay off. A repeated trick needs a new consequence. A quiet scene can be the point. Find one source-specific sound, gesture, human choice or change of scale that could only happen here.
 
-3. Plan the scene graph.
-   Define each scene as data with `id`, `startFrame`, `durationInFrames`, `narrativeGoal`, `visual`, `motion`, `audio`, and `assetRefs`. Generate timings from beat durations instead of scattering hard-coded frame offsets.
+Use real evidence for claims, quotes, dates and numbers. Clearly identify reconstructed UI, invented data or reenactments in the review. Keep the user's chosen editor or output format. When a native editing feature or source is unavailable, explain the limit and deliver the useful parts you can verify.
 
-4. Build a design system.
-   Centralize canvas size, fps, colors, typography, spacing, radii, shadows, z-index layers, and motion curves in `src/theme.ts` or `src/tokens.ts` inside the target Remotion project.
+## Review and export
 
-5. Create static frames first.
-   Make representative frames visually polished before adding motion. Use Remotion still renders for fast layout checks.
+Use [preview and approval](references/preview_approval_loop.md) for new work. A requested preview can be a full review copy. Use stills or short ranges for diagnosis. Confirm the approved cut, destination and format before a final master. Honor explicit authorization already given, including a direct export of an existing cut. Avoid overwriting a previous master. Verify the encoded file. For a request to post a video, supply a directly playable video file in the destination format. Make a companion page optional. Publishing is separate.
 
-6. Add deterministic animation.
-   Drive visible changes from `useCurrentFrame()`, `useVideoConfig()`, `interpolate()`, `Easing`, `spring()`, `Sequence`, `Series`, and `TransitionSeries`. Avoid CSS transitions, CSS keyframes, timers, and unseeded randomness.
+## Load only the guides this cut needs
 
-7. Add interaction and editing language.
-   Use cursor movement, tap rings, hover states, typing effects, generated states, timeline edits, zooms, captions, callouts, and result reveals to make cause and effect clear.
-
-8. Preview before final render.
-   Start Remotion Studio, open the localhost preview in a browser, inspect representative frames/playback, gather feedback, and revise. Draft stills and short range renders are allowed for QA.
-
-9. Render only after approval.
-   Do not render the complete final video until the user approves the preview and confirms the output path. After rendering, probe the output for dimensions, codec, frame rate, duration, audio stream, and file size.
-
-## Script And Scene Structure
-
-For most marketing videos, use this default arc:
-
-1. Hook: show the problem, desired outcome, or surprising product value in the first `1-2s`.
-2. Reveal: show the product, UI, workflow, or generated visual system by `3-6s`.
-3. Mechanism: demonstrate two or three concrete actions or transformations.
-4. Proof: show result, before/after, metric, generated output, saved time, or quality lift.
-5. CTA: end with product name, tagline, and one action.
-
-Keep one main idea per scene. Make scene changes every `2-5s` unless the request is intentionally slow, cinematic, or voiceover-led. Ensure every cursor/tap action causes a visible result within a few frames.
-
-## Visual And Motion Guidelines
-
-- Prefer code-first visuals: React UI shells, SVG, CSS drawing, Canvas/WebGL, charts, captions, diagrams, procedural backgrounds, cursor/tap simulation, and animated data.
-- Use real product screenshots or recordings when the user provides them. If they are missing, build a realistic mock UI from the product description and clearly treat it as a mock.
-- Keep text readable at the target platform size. Use short headlines, large captions for vertical social, and safe-area-aware placement.
-- Use motion to explain hierarchy and causality. Move the object that owns attention first; stagger secondary elements by a few frames.
-- Keep Remotion packages version-aligned. Prefer `npx remotion add <package>` when adding official Remotion packages.
-- Keep all media in the target project `public/` folder and reference it with `staticFile()`.
-
-## Reference Files
-
-Load only the smallest relevant file:
-
-- `references/production_workflow.md` - Research brief, intake, asset inventory, creative plan, and approval workflow.
-- `references/video_editing_modes.md` - Motion graphics, real-footage edits, social clips, explainers, tutorials, podcast clips, and other video types.
-- `references/preview_approval_loop.md` - Remotion Studio localhost preview, browser inspection, feedback loops, and final render approval.
-- `references/project_setup.md` - Scaffolding, package alignment, folder structure, and environment setup.
-- `references/scenes.md` - Story structures, scene graph patterns, and product-type adaptations.
-- `references/animations.md` - Easing, springs, transitions, camera moves, and frame math.
-- `references/saas_ui_kit.md` - Code-first UI shells, dashboards, charts, counters, cards, and responsive composition patterns.
-- `references/cursor.md` - Cursor, tap, hover, click, and interaction simulation.
-- `references/audio.md` - Audio, SFX, captions, transcript timing, and no-bundled-media rules.
-- `references/ffmpeg_export_pipeline.md` - Rendering, encoding, platform outputs, and QA commands.
-- `references/troubleshooting.md` - Blank frames, asset paths, media sync, slow renders, and version conflicts.
-- `references/research_sources.md` - Source-backed Remotion, skills.sh, Agent Skills, and platform notes.
-
-## Useful Commands
-
-Run commands from the target Remotion project, not from this skill repository:
-
-```bash
-npx remotion studio --port=3000
-npx remotion still ProductVideo --frame=90 --scale=0.25
-npx remotion render src/index.ts ProductVideo out/check.mp4 --frames=0-180 --scale=0.5 --codec=h264
-npx remotion render src/index.ts ProductVideo out/final.mp4 --codec=h264
-npx remotion ffprobe -v quiet -print_format json -show_format -show_streams out/final.mp4
-```
-
-Run this repository's validator after editing the skill:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\validate-skill.ps1
-```
+- **Build** with [project setup](references/project_setup.md), [scenes and frame math](references/scenes.md), [animation](references/animations.md) or [motion design and camera](references/motion_direction.md).
+- **Direct a product story** with [a launch film breakdown](references/product_showcase.md), [narrative examples](references/saas_narrative_templates.md), [UI](references/saas_ui_kit.md), [cursor and touch](references/cursor.md) or [editorial type](references/anthropic_design.md).
+- **Cut to sound** with [music and Foley](references/sound_direction.md), [speech and captions](references/audio.md), [mixing](references/audio_mixing_pipeline.md) or [optional local transcription](references/local_ai_integration.md).
+- **Finish** with [delivery checks](references/ffmpeg_export_pipeline.md), [troubleshooting](references/troubleshooting.md) or [primary sources](references/research_sources.md).
+- **Study working examples** in [the demo guide](references/examples.md) and [real footage edits](references/field_studies.md). Select [the harbor story](examples/Reply.tsx), [the eclipse](examples/Umbra.tsx), [moving type](examples/Offset.tsx) or [the waveform edit](examples/PauseCut.tsx) for the technique you need. Choose a new direction when the subject calls for it.

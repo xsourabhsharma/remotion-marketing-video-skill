@@ -1,14 +1,15 @@
 # Code-First UI Kit Reference
 
-Use this file when building product visuals without bundled media assets.
+Prefer real approved product media. If the design is conceptual, mark it as a mock in review and keep the fictional data out of claims. Draw just enough of the screen to make an action legible. A desktop window is useful only when context matters.
+
+Start from the real brand. The dark palette and 1480px shell below are sample values for a landscape shot. On a phone, cut to a detail and rearrange the control and result vertically. Check the actual exported size. Load fonts from permitted sources and verify the fallback in the renderer.
 
 ## Theme Contract
 
-Create a single theme file:
+Keep fixed canvas dimensions on the composition.
 
-```ts
+```ts file=theme.ts
 export const theme = {
-  size: {width: 1920, height: 1080, fps: 30},
   color: {
     bg: "#07080b",
     surface: "#101319",
@@ -33,13 +34,17 @@ export const theme = {
 
 ## Browser Shell
 
-```tsx
+```tsx file=BrowserShell.tsx
+import {theme} from "./theme";
+
 export const BrowserShell: React.FC<{
   url?: string;
   children: React.ReactNode;
 }> = ({url = "app.example.com", children}) => (
   <div
     style={{
+      display: "flex",
+      flexDirection: "column",
       width: 1480,
       height: 840,
       overflow: "hidden",
@@ -52,6 +57,7 @@ export const BrowserShell: React.FC<{
     <div
       style={{
         height: 48,
+        flexShrink: 0,
         display: "flex",
         alignItems: "center",
         gap: 10,
@@ -86,20 +92,22 @@ export const BrowserShell: React.FC<{
 
 ## Dashboard Mock UI
 
-Use real domain labels and realistic data. Avoid placeholder filler.
+Here the numbers are counts within one fictional import. Use domain labels and make the arithmetic agree.
 
-```tsx
+```tsx file=DashboardMock.tsx
+import {theme} from "./theme";
+
 const metrics = [
-  {label: "Pipeline value", value: "$284K", delta: "+18%"},
-  {label: "Tasks automated", value: "1,482", delta: "+41%"},
-  {label: "Cycle time", value: "2.4h", delta: "-32%"},
+  {label: "Rows read", value: "84"},
+  {label: "Ready to import", value: "81"},
+  {label: "Need review", value: "3"},
 ];
 
 export const DashboardMock = () => (
-  <div style={{display: "grid", gridTemplateColumns: "260px 1fr", height: "100%"}}>
+  <div style={{display: "grid", gridTemplateColumns: "260px 1fr", flex: 1, minHeight: 0}}>
     <aside style={{padding: 24, borderRight: `1px solid ${theme.color.line}`}}>
-      <div style={{font: `800 22px ${theme.font.sans}`, color: theme.color.text}}>ProductOS</div>
-      {["Overview", "Automations", "Insights", "Settings"].map((item, index) => (
+      <div style={{font: `800 22px ${theme.font.sans}`, color: theme.color.text}}>Imports</div>
+      {["Files", "Review", "History", "Settings"].map((item, index) => (
         <div
           key={item}
           style={{
@@ -116,17 +124,14 @@ export const DashboardMock = () => (
     </aside>
     <main style={{padding: 34}}>
       <div style={{font: `800 38px ${theme.font.sans}`, color: theme.color.text}}>
-        Automations are running
+        Check three rows before importing
       </div>
       <div style={{display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginTop: 28}}>
         {metrics.map((metric) => (
           <div key={metric.label} style={{padding: 22, borderRadius: 16, background: theme.color.surface2}}>
-            <div style={{color: theme.color.muted, font: `600 14px ${theme.font.sans}`}}>{metric.label}</div>
-            <div style={{color: theme.color.text, font: `800 34px ${theme.font.sans}`, marginTop: 12}}>
+            <div style={{color: theme.color.muted, font: `600 28px ${theme.font.sans}`}}>{metric.label}</div>
+            <div style={{color: theme.color.text, font: `800 60px ${theme.font.sans}`, marginTop: 12}}>
               {metric.value}
-            </div>
-            <div style={{color: theme.color.accent, font: `700 14px ${theme.font.sans}`, marginTop: 10}}>
-              {metric.delta}
             </div>
           </div>
         ))}
@@ -138,7 +143,7 @@ export const DashboardMock = () => (
 
 ## Number Ticker
 
-```tsx
+```tsx file=NumberTicker.tsx
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 
 export const NumberTicker = ({
@@ -162,9 +167,11 @@ export const NumberTicker = ({
 
 ## Text Reveal Patterns
 
-Use typewriter effects for prompts and command lines. Use word or line reveals for premium marketing copy.
+Use typing for prompts and commands. Reveal whole phrases for reading. This example needs Intl.Segmenter. For a long script, segment once when preparing data.
 
-```tsx
+```tsx file=Typewriter.tsx
+import {interpolate, useCurrentFrame, useVideoConfig} from "remotion";
+
 export const Typewriter = ({text, start, charsPerSecond = 22}: {
   text: string;
   start: number;
@@ -172,21 +179,24 @@ export const Typewriter = ({text, start, charsPerSecond = 22}: {
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  if (!text) return null;
+  if (!Number.isFinite(charsPerSecond) || charsPerSecond <= 0) throw new Error("Typing rate must be positive.");
+  const units = Array.from(new Intl.Segmenter(undefined, {granularity: "grapheme"}).segment(text), s => s.segment);
   const count = Math.floor(
-    interpolate(frame - start, [0, (text.length / charsPerSecond) * fps], [0, text.length], {
+    interpolate(frame - start, [0, (units.length / charsPerSecond) * fps], [0, units.length], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }),
   );
-  return <>{text.slice(0, count)}</>;
+  return <>{units.slice(0, count).join("")}</>;
 };
 ```
 
 ## 3D and Procedural Visuals
 
-Use `@remotion/three`, `three`, and React Three Fiber for 3D only when it helps the message. Keep 3D scenes full-canvas or integrated into the composition, not trapped in decorative cards.
+Use `@remotion/three`, `three`, and React Three Fiber for 3D only when it helps the message. Let the shot reveal a spatial relationship.
 
-Use SVG and CSS gradients for:
+SVG paths and CSS gradients can carry these details.
 
 - Data flows
 - Radar sweeps

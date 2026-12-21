@@ -2,13 +2,15 @@
 
 ## Project
 
-This repository is a no-bundled-media agent skill for creating high-quality motion graphics and product demo videos with Remotion.
+This repository is a no-bundled-media agent skill for directing, editing and rendering video with Remotion.
 
 ## Structure
 
 - `SKILL.md` is the lean trigger and operating guide.
 - `references/` contains detailed playbooks loaded only when relevant.
-- `scripts/validate-skill.ps1` verifies structure and no-media constraints.
+- `examples/` contains reproducible source code. Render previews in a separate project.
+- `scripts/validate-skill.ps1` invokes the cross-platform Node validator. Use `scripts/check-examples.mjs` with a trusted Remotion project to type-check examples.
+- `tests/` contains creative briefs and executable timing checks.
 - No `assets/` directory is allowed.
 
 ## Rules

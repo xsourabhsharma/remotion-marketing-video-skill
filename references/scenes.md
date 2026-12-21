@@ -1,139 +1,66 @@
-# Scene Architecture Reference
+# Scene timing
 
-Use this file when planning story, scene order, composition duration, product type adaptations, or beat timing.
+Use seconds for discussion and integer frames for implementation. The first frame is 0. Frame `N` is already outside a composition of length `N`. Use half-open intervals in your plan and inclusive ranges at the Remotion render CLI.
 
-## Scene Graph Model
+- A 30 fps interval `[60, 90)` occupies frames 60 through 89. Inside a sequence starting at 60 the local frame is 0 through 29. Avoid subtracting 60 a second time.
+- For a hard cut, add durations. For a transition, subtract the overlap once. For a decorative overlay, keep the underlying duration unchanged.
+- On an existing timeline, do not move later shots when repairing a fixed-length insert. If a ripple edit is requested, retime captions, music markers, callouts and chapters that travel with it.
+- Use individually named JSX clips for independent Studio edits. Use data-driven repetition for generated marks, many records or repeated variants. Keep the time of an event and the thing it controls together.
 
-Represent the video as data before coding the visuals:
+## A complete timing example
 
-```ts
-export type SceneKind =
-  | "hook"
-  | "problem"
-  | "ui-reveal"
-  | "feature"
-  | "interaction"
-  | "proof"
-  | "result"
-  | "cta";
+These two files work with the [entry and root](project_setup.md). The arrangement changes from three rows of four to two rows of six. Twelve marks persist, so the viewer can track the same items. Frame ranges are authored for a 30 fps study.
 
-export type SceneBeat = {
-  id: string;
-  kind: SceneKind;
-  startFrame: number;
-  durationInFrames: number;
-  headline?: string;
-  narration?: string;
-  visualGoal: string;
-  motionGoal: string;
-};
+```ts file=beats.ts
+export const beats = [
+  {id: "before", frames: 60},
+  {id: "reflow", frames: 45},
+  {id: "after", frames: 75},
+] as const;
+
+export const totalFrames = beats.reduce((sum, beat) => sum + beat.frames, 0);
 ```
 
-Generate `startFrame` values from durations instead of hard-coding scattered offsets.
-
-## Core Structures
-
-### 15-Second Social Product Hit
-
-- `0-2s` hook: problem or outcome promise.
-- `2-5s` product reveal: show the interface or coded hero object.
-- `5-10s` feature sequence: two fast interaction beats.
-- `10-13s` proof/result: metric, generated output, before-after.
-- `13-15s` CTA: product name and action.
-
-### 30-Second Product Demo
-
-- `0-3s` hook.
-- `3-7s` UI reveal.
-- `7-14s` workflow step 1.
-- `14-21s` workflow step 2.
-- `21-26s` result/proof.
-- `26-30s` CTA.
-
-### 60-Second SaaS Explainer
-
-- `0-4s` problem.
-- `4-8s` product positioning.
-- `8-28s` three mechanism beats.
-- `28-42s` outcome/proof.
-- `42-54s` mini walkthrough or social proof.
-- `54-60s` CTA.
-
-## Product Type Adaptations
-
-### Web App or SaaS Dashboard
-
-Build a browser shell, sidebar, top nav, main canvas, cards, tables, charts, and command palette in React. Use screenshots only when the user provides real product media.
-
-Motion language:
-
-- Browser shell enters with `rise()` or `scaleIn()`.
-- Cursor clicks one primary control.
-- Cards and metrics update in staggered order.
-- Camera pushes toward the result.
-
-### AI or Prompt-Based Tool
-
-Start with intent. Type or reveal a prompt, click generate, show streaming state, then transform into final output. Use string slicing for typewriter text and staggered lines for generated content.
-
-### Mobile App
-
-Create device frames in CSS. Use tap rings instead of arrow cursors. Keep text larger and touch targets obvious. Avoid tiny dashboard details inside portrait canvases.
-
-### Developer Tool or CLI
-
-Use monospace terminal panels, typed commands, log lines, diff highlights, and progress bars. Keep command output realistic for the domain.
-
-### Abstract Motion Graphics
-
-Use procedural shapes, grids, data streams, text masks, SVG paths, particles, and camera movement. Tie every abstract element to the story: chaos to order, latency to speed, scattered to organized, manual to automated.
-
-## Composition Pattern
-
-```tsx
-import {AbsoluteFill, Sequence} from "remotion";
+```tsx file=ProductVideo.tsx
+import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from "remotion";
 import {beats} from "./beats";
 
-const sceneMap = {
-  hook: HookScene,
-  "ui-reveal": UIRevealScene,
-  feature: FeatureScene,
-  result: ResultScene,
-  cta: CtaScene,
+export const ProductVideo = () => {
+  const frame = useCurrentFrame();
+  const [before, move] = beats;
+  const p = interpolate(frame, [before.frames, before.frames + move.frames - 1], [0, 1], {
+    easing: Easing.bezier(0.65, 0, 0.2, 1),
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
+  const destinations = [1, 2, 3, 4, 0, 6, 11, 5, 7, 8, 9, 10];
+  return (
+    <AbsoluteFill style={{background: "#fff6df", color: "#18342c", textAlign: "center"}}>
+      <div style={{font: "bold 94px Arial, sans-serif", marginTop: 114}}>
+        {p === 0 ? "3 rows of 4" : p < 1 ? "Still 12" : "2 rows of 6"}
+      </div>
+      {Array.from({length: 12}, (_, i) => {
+        const to = destinations[i];
+        const stage = i >= 4 && i <= 7 ? Math.min(1, p / 0.8) : Math.max(0, (p - 0.6) / 0.4);
+        const x = interpolate(stage, [0, 1], [i % 4 - 1.5, to % 6 - 2.5]) * 216;
+        const y = interpolate(stage, [0, 1], [Math.floor(i / 4) - 1, Math.floor(to / 6) - 0.5]) * 220;
+        return <div key={i} style={{position: "absolute", left: 894 + x, top: 547 + y,
+          width: 132, height: 132, borderRadius: "50%", background: i === 0 ? "#e34924" : "#18342c"}} />;
+      })}
+    </AbsoluteFill>
+  );
 };
-
-export const ProductVideo = () => (
-  <AbsoluteFill style={{background: "#08090b"}}>
-    {beats.map((beat) => {
-      const Scene = sceneMap[beat.kind];
-      return (
-        <Sequence
-          key={beat.id}
-          name={beat.id}
-          from={beat.startFrame}
-          durationInFrames={beat.durationInFrames}
-        >
-          <Scene beat={beat} />
-        </Sequence>
-      );
-    })}
-  </AbsoluteFill>
-);
 ```
 
-## Copy Rules
+The middle row moves outward first. That leaves space for the other rows to close up without losing a mark behind its neighbor. Check the midpoint as well as the two holds. For a different fps, convert the original absolute beat boundaries to the new rate, then take adjacent differences.
 
-- One message per scene.
-- Short headline, shorter subline.
-- Prefer concrete action verbs over vague claims.
-- Keep UI labels legible at final platform size.
-- Avoid paragraphs unless the scene is intentionally text-led.
-- Make captions and on-screen copy complement each other instead of duplicating every word.
+## Decide how to end
 
-## Story Quality Checklist
+| Job | Last image | What must remain true |
+| --- | --- | --- |
+| Demonstration | The result, optionally followed by one action | It matches the actual input. |
+| Lesson | The answer in its original context | A learner can verify it. |
+| Narrative | A consequence, reaction or unanswered question | It belongs to this story. |
+| Loop | A pose leading back into the opening | The seam works at speed. |
+| Dialogue | A complete thought and natural sound tail | The last word and caption both finish. |
 
-- Hook states a problem, outcome, or visual surprise in the first `2s`.
-- Every scene changes the viewer's understanding.
-- Every cursor/tap action causes a visible result.
-- Product name appears by the midpoint or earlier unless mystery is intentional.
-- CTA fits the user's goal: try, book, watch, install, join, or learn.
+For an end-to-end creative example, see [the studies and footage recut](examples.md).

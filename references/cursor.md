@@ -6,7 +6,7 @@ Use this file when simulating cursor movement, taps, hover states, clicks, drag 
 
 Define interaction as data. Keep cursor waypoints near the scene that owns the interaction.
 
-```ts
+```ts file=points.ts
 export type CursorWaypoint = {
   frame: number;
   x: number;
@@ -18,7 +18,8 @@ export type CursorWaypoint = {
 
 ## Animated Cursor
 
-```tsx
+```tsx file=AnimatedCursor.tsx
+import type {CursorWaypoint} from "./points";
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 
 export const AnimatedCursor: React.FC<{
@@ -29,15 +30,21 @@ export const AnimatedCursor: React.FC<{
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
+  if (points.length === 0) return null;
+  if (points.some((point, i) => !Number.isSafeInteger(point.frame) ||
+    !Number.isFinite(point.x) || !Number.isFinite(point.y) ||
+    (i > 0 && point.frame <= points[i - 1].frame))) {
+    throw new Error("Cursor coordinates must be finite and frames must increase.");
+  }
   const frames = points.map((point) => point.frame);
   const xs = points.map((point) => point.x);
   const ys = points.map((point) => point.y);
 
-  const x = interpolate(frame, frames, xs, {
+  const x = points.length === 1 ? xs[0] : interpolate(frame, frames, xs, {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const y = interpolate(frame, frames, ys, {
+  const y = points.length === 1 ? ys[0] : interpolate(frame, frames, ys, {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -70,6 +77,8 @@ export const AnimatedCursor: React.FC<{
         <div
           style={{
             position: "absolute",
+            left: click.x - x,
+            top: click.y - y,
             width: size * 1.8,
             height: size * 1.8,
             border: `2px solid ${color}`,
@@ -84,7 +93,8 @@ export const AnimatedCursor: React.FC<{
         height={size}
         viewBox="0 0 24 24"
         style={{
-          transform: `translate(-3px, -3px) scale(${press})`,
+          transformOrigin: `${size / 6}px ${size / 12}px`,
+          transform: `translate(${-size / 6}px, ${-size / 12}px) scale(${press})`,
           filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.45))",
         }}
       >
@@ -103,8 +113,8 @@ export const AnimatedCursor: React.FC<{
 
 ## Natural Movement Rules
 
-- Pause `6-12` frames before a click.
-- Use diagonals and small arcs, not robotic axis-aligned movement.
+- At 30 fps, try a pause of `6-12` frames before a click. Use two points with equal positions and different timestamps.
+- Use a short arc where a human would round a corner.
 - Add one intermediate waypoint before the target for deceleration.
 - Recoil by `1-4px` after a click.
 - Hide the cursor during purely cinematic scenes.
@@ -112,23 +122,26 @@ export const AnimatedCursor: React.FC<{
 
 ## Hover and Click State
 
-Use frame ranges, not pointer events:
+Derive the press, sound and immediate visual response from the same local frame. Share the target's coordinate system with the cursor during camera motion. For slow work, display an honest progress state before the result.
 
-```tsx
-const isHovered = frame >= 42 && frame <= 68;
-const isPressed = frame >= 62 && frame <= 66;
+```ts file=button.ts
+import {theme} from "./theme";
 
-const buttonStyle = {
-  background: isHovered ? theme.colors.accent : theme.colors.surface,
-  transform: `scale(${isPressed ? 0.98 : isHovered ? 1.015 : 1})`,
+export const buttonStyle = (frame: number, click: number) => {
+  const hover = frame >= click - 9 && frame < click + 7;
+  const pressed = frame >= click && frame < click + 4;
+  return {
+    background: hover ? theme.color.accent : theme.color.surface,
+    transform: `scale(${pressed ? 0.98 : hover ? 1.015 : 1})`,
+  };
 };
 ```
 
 ## Tap Variant for Mobile
 
-Use a ring and contact flash instead of an arrow cursor:
+On touch screens, mount this ring only during contact and pass clamped progress from 0 to 1.
 
-```tsx
+```tsx file=TapRing.tsx
 export const TapRing = ({x, y, progress}: {x: number; y: number; progress: number}) => (
   <div
     style={{
@@ -151,5 +164,5 @@ export const TapRing = ({x, y, progress}: {x: number; y: number; progress: numbe
 - Cursor target aligns with the visible UI control at the target frame.
 - Hover state starts before the click and ends after the result begins.
 - Click audio, if used, starts on the click frame.
-- Result animation begins within `3-8` frames after the click.
+- The interface acknowledges the click within a few frames. Match recorded latency or identify a time jump.
 - Cursor never covers important text for more than a beat.

@@ -1,123 +1,106 @@
-# Remotion Marketing Video Skill
+# Remotion Video Skill
 
-[![skills.sh](https://skills.sh/b/xsourabhsharma/remotion-marketing-video-skill)](https://skills.sh/xsourabhsharma/remotion-marketing-video-skill)
+Make a title from two words, recut an interview without losing a sentence, or find the frame where a transition breaks. Give your coding agent a brief, a clip or a Remotion project.
 
-An Agent Skill for creating premium Remotion-based marketing videos with React and code-first animation. It helps agents plan, build, preview, revise, and render product demos, SaaS promos, UI walkthroughs, social ads, explainers, captioned clips, and motion graphics for software products.
+[![Orange strips spell OPEN. The same strips turn a quarter turn and spell LATE in blue.](references/word-turn.svg)](references/examples.md#two-words-one-sculpture)
 
-Use this skill when an agent needs a structured video-production workflow: research and brief, asset inventory, scene planning, design tokens, deterministic Remotion animation, browser/Studio preview, user approval, and final render QA.
+**One object, two words.** Look at the ends of the orange strips as they turn. The blue faces already spell LATE. [How the shot works](references/examples.md#two-words-one-sculpture)
 
 ## Install
-
-Install the skill with the open `skills` CLI:
 
 ```bash
 npx skills add xsourabhsharma/remotion-marketing-video-skill
 ```
 
-To install globally or target a specific agent, use the standard skills CLI flags:
+Use the name `remotion-marketing-video` in your prompt. Add `-a codex` or `-a claude-code` to the install command to choose an agent. Run `npx skills list` to find the installed folder. [View on skills.sh](https://skills.sh/xsourabhsharma/remotion-marketing-video-skill)
+
+For a manual install, put this folder under your agent's skills directory as `remotion-marketing-video/`. Keep [SKILL.md](SKILL.md), the guides, examples and scripts together.
+
+## Try a shot
+
+Paste this into your agent from a [Remotion project](references/project_setup.md).
+
+> Use remotion-marketing-video to make OPEN turn into LATE. Render a vertical draft with sound. Keep both words readable on my phone. Give me the MP4 and editable source in a new folder.
+
+Or run the same example yourself. Replace `SKILL` with the installed folder path.
 
 ```bash
-npx skills add xsourabhsharma/remotion-marketing-video-skill -g
-npx skills add xsourabhsharma/remotion-marketing-video-skill -a claude-code
-npx skills add xsourabhsharma/remotion-marketing-video-skill -a codex
+node "SKILL/scripts/word-turn.mjs" OPEN LATE "shop sign" --format=vertical --draft
 ```
 
-## Use In Claude Code And Other Agents
+Open `shop sign/film.mp4`. Pause at **1.5 seconds** for OPEN and **5 seconds** for LATE. Listen for the two metal stops. Try DAY and NIGHT with a different folder name.
 
-After installation, check the agent's skill list. In Claude Code or compatible agent UIs, use `/skills` if supported, or run:
+- **With Node alone**, replace `--draft` with `--prepare` to get the source, props and original score.
+- **For the MP4**, use Node 22.18+, a React project with matching local Remotion packages, FFmpeg and FFprobe. The [setup and sizes](references/examples.md#two-words-one-sculpture) cover wide, vertical, square and 4:5. The browser may download on first render.
+- **For a custom title**, use two different words of up to ten English letters or digits each. For accented names or other scripts, [draw the letterforms](references/physical_typography.md) to preserve their spelling.
+
+## Already have a cut?
+
+**Fix subtitles after a speed change.** A line starts at 0.6 seconds and ends at 1.6. Double the speed after the first second. The line should now end at 1.3 seconds and stay in one piece.
+
+Save this as `edit.json` next to your numbered, plain-text `interview.srt`. This example keeps just the first two seconds of the source.
+
+```json
+{
+  "fps": 30,
+  "cuts": [
+    {"fromFrame": 0, "durationInFrames": 30, "sourceInMs": 0},
+    {"fromFrame": 30, "durationInFrames": 15, "sourceInMs": 1000, "playbackRate": 2}
+  ]
+}
+```
 
 ```bash
-npx skills list
+node "SKILL/scripts/retime-captions.mjs" edit.json "new captions" --srt=interview.srt
 ```
 
-Then ask for a Remotion marketing video. The root skill is:
+This runs with Node alone. Open `new captions/review.json` to find phrases cut short. The folder also contains SRT, WebVTT and Remotion cues. [Map a longer interview](references/audio.md#move-phrases-with-a-recut)
 
-```text
-remotion-marketing-video
+**Check a finished video.** With FFmpeg and FFprobe installed, pick three moments in a clip longer than 12 seconds. Use fresh output names.
+
+```bash
+node "SKILL/scripts/review-video.mjs" "clip.mp4" review-frames 0 3 12
+node "SKILL/scripts/audit-export.mjs" "clip.mp4" audit.json --audio=required
 ```
 
-## Example Prompts
+Compare the numbered frames with the [timing and audio report](references/ffmpeg_export_pipeline.md). A held title can trigger a freeze detector. Watch that moment before cutting it.
 
-```text
-Use the remotion-marketing-video skill to create a 30-second SaaS product demo for my AI analytics app.
+## Pick a technique
+
+- **Product demos.** In [Pausecut](examples/PauseCut.tsx), two peaks stay in view as the gap between them closes. [Plan a demo around a real action](references/product_showcase.md).
+- **Motion and music.** [Echo](examples/Press.tsx) builds a record player from a sleeve. Its waveform comes from the [score](examples/press-sound.mjs). [Cadence](examples/Cadence.tsx) turns two gears into a rhythm.
+- **Illustration and type.** Follow the little yellow fish in [Shoal](examples/Shoal.ts) as the school forms a whale. Split [Offset](examples/Offset.tsx) into three printing plates or [fold a word](references/physical_typography.md) back on itself.
+- **Explainers.** [The Hidden Square](examples/HiddenSquare.tsx) takes five cubes apart and rearranges 225 blocks. [500 Seconds](examples/LightArt.ts) makes the distance from the Sun to Earth into a clock. [Two films about zeros](references/examples.md#teaching-films) connect music, a graph and a spoken explanation.
+- **3D.** Build a station poster that changes when you walk past. Compare the [JavaScript and Blender versions](references/examples.md#one-launch-film-two-rendering-routes).
+- **Footage and interviews.** [Three field edits](references/field_studies.md) cover a speaker's qualification, a quiet wildlife sequence and a vertical recut with a different story.
+
+[Browse the studies and render instructions](references/examples.md). Each lists its inputs. Some need footage, an illustration or a recording. The package contains source and guides. Finished films, music recordings, dependencies and model weights stay outside it.
+
+## Give the agent a brief
+
+> Make a 12-second museum short about a watch repairer closing his shop. We have the key turn, room tone and a clock tick. Let the audience discover one detail on a second viewing. Plan only.
+
+> Cut this interview to 45 seconds. Keep the sentence where she explains the exception. Let her voice continue under the cutaways. Give me a vertical review copy, subtitles and source timecodes.
+
+> I like the camera move at 0:15 in this clip. Use that change of scale to reveal the error in my spreadsheet. Work from my screenshots and keep the figures exact.
+
+The agent can [break down a reference](references/reference_direction.md), [plan the edit](references/story_editing.md) or [compare two cuts](references/creative_review.md). A text-only model can make a shot list. Reviewing media and rendering require an agent with access to those tools. Blender is optional.
+
+## Check a contribution
+
+Run the full suite with Node 22.18 or later so tests can import the TypeScript timing modules. The PowerShell entry point calls the same validator.
+
+```bash
+node scripts/validate-skill.mjs
+node --test
 ```
 
-```text
-Build a vertical social ad in Remotion from these product screenshots, with captions, cursor motion, and a final CTA.
+For the code examples, supply a trusted TypeScript Remotion project with React types, `remotion`, `@remotion/media`, `@remotion/transitions` and `@remotion/captions` installed. The checker compiles the guides and examples together in memory. It leaves the project unchanged.
+
+```bash
+node scripts/check-examples.mjs "path/to/remotion-project"
 ```
 
-```text
-Plan and implement a premium UI walkthrough video for my web app, then start Remotion Studio for review before rendering.
-```
+Keep one root skill and link each new guide from it. Use the [behavior checks](tests/briefs.md) to test a change on a different subject. Add a demonstration when it teaches a decision the existing examples cannot. Keep user media, dependencies, local paths and credentials out of the repository.
 
-```text
-Turn this landing page copy into a code-first motion graphics explainer with Remotion and React.
-```
-
-```text
-Improve my existing Remotion promo: tighten the hook, fix timing, add captions, preview locally, and prepare the render command.
-```
-
-Keep prompts specific about audience, aspect ratio, and source assets so the first scene plan starts from the right constraints.
-
-## What The Skill Includes
-
-- One root-level `SKILL.md` following the Agent Skills specification.
-- Focused reference playbooks under `references/`.
-- A PowerShell validator under `scripts/validate-skill.ps1`.
-- No bundled media assets, credentials, fonts, screenshots, audio, or video.
-
-## Repository Structure
-
-```text
-SKILL.md
-references/
-  production_workflow.md
-  video_editing_modes.md
-  preview_approval_loop.md
-  project_setup.md
-  scenes.md
-  animations.md
-  saas_ui_kit.md
-  cursor.md
-  audio.md
-  audio_mixing_pipeline.md
-  saas_narrative_templates.md
-  ffmpeg_export_pipeline.md
-  troubleshooting.md
-  local_ai_integration.md
-  anthropic_design.md
-  research_sources.md
-scripts/
-  validate-skill.ps1
-```
-
-## Validate
-
-Run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\validate-skill.ps1
-```
-
-The validator checks the root `SKILL.md` frontmatter, Agent Skills naming rules, single-skill structure, referenced files, accidental bundled media, and common text-quality issues.
-
-## Discoverability
-
-For skills.sh and `npx skills` discovery, this repository should remain:
-
-- Public on GitHub.
-- Tagged with the GitHub topic `agent-skills`.
-- Focused on one root skill: `remotion-marketing-video`.
-- Released or tagged with a version such as `v1.1.0`.
-
-## Contributing
-
-To extend the skill:
-
-- Keep one root-level `SKILL.md`; do not add nested `SKILL.md` files unless intentionally turning the repo into a multi-skill collection.
-- Keep the main `SKILL.md` concise and route detailed guidance to `references/`.
-- Add new templates as focused reference files, such as `references/youtube_launch_ads.md` or `references/mobile_app_promos.md`.
-- Keep documentation updates focused so examples and install commands stay easy to scan.
-- Do not commit generated media, user assets, API keys, `.env` files, fonts, screenshots, videos, or audio.
-- Run the validator before opening a PR or publishing a release.
+[MIT license](LICENSE) for the skill. The software and media used in a video retain their own licenses.

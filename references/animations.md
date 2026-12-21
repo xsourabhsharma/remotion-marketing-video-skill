@@ -13,7 +13,7 @@ Use this file when implementing animation timing, transitions, scene rhythm, or 
 
 ## Timing Presets
 
-At `30fps`:
+Use these starting points for a 30 fps interface demo. Scale by fps and check the actual motion.
 
 - Micro feedback: `5-8` frames
 - Card or panel entrance: `10-16` frames
@@ -22,9 +22,9 @@ At `30fps`:
 - Text word stagger: `2-5` frames per word
 - Hard cut with polish overlay: `6-12` frames
 
-Use these curves:
+Give entrance, exit and emphasis different curves. Avoid overshoot for opacity.
 
-```ts
+```ts file=progress.ts
 import {Easing, interpolate} from "remotion";
 
 export const curves = {
@@ -50,7 +50,7 @@ export const progress = (
 
 ## Reusable Animation Helpers
 
-```ts
+```ts file=moves.ts
 import {Easing, interpolate, spring} from "remotion";
 
 export const fade = (p: number) => ({opacity: p});
@@ -89,37 +89,38 @@ export const springProgress = (frame: number, fps: number, start: number) =>
 
 ## Scene Transitions
 
-Prefer simple transitions: fade, slide, wipe, or camera-match cuts. Use `@remotion/transitions` when the transition is part of scene structure.
+Try a direct cut before adding a fade, slide or wipe. Use `@remotion/transitions` when the transition is part of scene structure.
 
-```tsx
+```tsx file=FadeCut.tsx
+import type {ReactNode} from "react";
 import {TransitionSeries, linearTiming} from "@remotion/transitions";
 import {fade} from "@remotion/transitions/fade";
 
-export const Scenes = () => (
+export const FadeCut = ({first, second}: {first: ReactNode; second: ReactNode}) => (
   <TransitionSeries>
     <TransitionSeries.Sequence durationInFrames={90}>
-      <HookScene />
+      {first}
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition
       presentation={fade()}
       timing={linearTiming({durationInFrames: 12})}
     />
     <TransitionSeries.Sequence durationInFrames={120}>
-      <ProductScene />
+      {second}
     </TransitionSeries.Sequence>
   </TransitionSeries>
 );
 ```
 
-Remember: transition duration overlaps adjacent scenes and shortens total duration. Calculate composition duration from scene durations minus transition durations.
+The second shot begins at frame 78. Its first local frame is 0. Total duration is 90 + 120 - 12 = 198 frames, ending at frame 197. Keep transitions within the length of both neighbors. For a variable transition call `timing.getDurationInFrames({fps})`. A `TransitionSeries.Overlay` leaves the total duration alone.
 
 ## Choreography Rules
 
-- Move the object that owns attention first; secondary elements follow by `2-6` frames.
-- Enter faster than exit for UI elements; use stronger ease-out on entry and ease-in on exit.
+- Move the object that owns attention first. Secondary elements can follow by `2-6` frames.
+- Use ease-out to land a control and ease-in to take it away. For a continuous handoff, match velocities instead.
 - Keep exits shorter than entrances unless the exit is a narrative moment.
 - Avoid animating too many large elements at once.
-- Keep important text still long enough to read: at least `1.2s` for short labels and `2s+` for headline copy.
+- Try a `1.2s` hold for a short label. Read the actual words at viewing size and lengthen or shorten the hold accordingly.
 - Maintain spatial logic: if a panel slides in from the right, dismiss or transform it along a related path.
 
 ## Motion Blur and Texture

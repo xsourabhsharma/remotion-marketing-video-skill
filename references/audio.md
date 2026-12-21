@@ -1,134 +1,105 @@
-# Audio, SFX, and Captions Reference
+# Speech, captions and sound cues
 
-Use this file when adding voiceover, sound effects, music beds, subtitles, or transcript-timed captions. This skill must not include bundled media files. Accept user-provided or generated audio in the target Remotion project only when requested.
+Select the sound that carries meaning. For interviews, protect the voice and room. For a music-led cut, mark phrases in the actual track. For a silent UI demo, make the consequence visible without a click. Avoid adding a whoosh to every transition.
 
-## Audio Strategy
+## Source and timing
 
-Choose one of three modes:
+Keep cleared music and effects in the target project. Respect a silent brief. Use production audio, an original score, an approved library or a supplied track. Confirm a voice or recording can be used before including it. Treat a rough narration as a timing guide until the approved take arrives.
 
-- Silent motion graphic: rely on strong visual rhythm and captions.
-- SFX-only demo: add minimal click, switch, whoosh, and success sounds at interaction frames.
-- Voiceover-led video: drive scene timing from transcript or word timings.
+Use `@remotion/media` where supported. Name each sound and place it on the same timeline as the visual contact. The cue below is timed relative to its parent. A sound longer than its enclosing sequence needs space for its tail.
 
-Avoid unlicensed music and stock audio. Keep all media in the user's Remotion project, not in this skill.
-
-## Remotion Audio
-
-Use `@remotion/media` for media tags in modern projects:
-
-```tsx
+```tsx file=ClickSound.tsx
 import {Audio} from "@remotion/media";
-import {Sequence, staticFile} from "remotion";
+import {staticFile} from "remotion";
 
 export const ClickSound = ({frame}: {frame: number}) => (
-  <Sequence from={frame} durationInFrames={18}>
-    <Audio src={staticFile("audio/click.mp3")} volume={0.75} />
-  </Sequence>
+  <Audio name="Select" from={frame} src={staticFile("audio/click.wav")} volume={0.55} />
 );
 ```
 
-When no local audio is available and the user approves remote sound effects, `@remotion/sfx` can reference hosted SFX without adding files to the repo.
+For a voice edit, listen once without the screen. Catch doubled audio, clipped breaths and changes of room. Measure the encoded mix using [audio mixing](audio_mixing_pipeline.md).
 
-## Sound Map
+## Caption the actual cut
 
-Keep audio triggers in data:
+Use the existing transcript if reliable. Preserve source timestamps when edits may change. Apply the edit map once or transcribe the locked program. Check names, technical terms, currency, negations and the first and last words by ear. If a translation is requested, time the translated phrases and check line length again.
 
-```ts
-export const soundMap = [
-  {id: "panel-in", frame: 18, kind: "soft-pop", volume: 0.35},
-  {id: "generate-click", frame: 76, kind: "click", volume: 0.8},
-  {id: "result", frame: 142, kind: "success", volume: 0.45},
-];
+In [Remotion Caption data](https://www.remotion.dev/docs/captions/caption), times are milliseconds. Keep spaces where they belong in the text. Use `timestampMs: null` and `confidence: null` for unknown values. Example phrase cues for an imagined scene follow.
+
+```json
+[
+  {"text":"[gate rattles]","startMs":0,"endMs":1150,"timestampMs":null,"confidence":null},
+  {"text":"Did you hear that?","startMs":1150,"endMs":2900,"timestampMs":null,"confidence":null}
+]
 ```
 
-Rules:
+Use existing caption components when available. This minimal example expects a sorted set of non-overlapping phrase cues in the local timeline. It makes the end exclusive so adjacent phrases never appear together. For overlapping speakers, use separate lanes or combine the utterances with speaker labels.
 
-- Align SFX to the exact visual frame.
-- Avoid stacking loud sounds within `10-12` frames.
-- Keep UI SFX short.
-- Fade music in over `12-30` frames and out over `24-60` frames.
-- Duck music beneath voiceover.
+```tsx file=PhraseCaptions.tsx
+import type {Caption} from "@remotion/captions";
+import {useCurrentFrame, useVideoConfig} from "remotion";
 
-## Voiceover-Led Timing
-
-Create beat data from the transcript:
-
-```ts
-export type VoiceBeat = {
-  id: string;
-  startFrame: number;
-  endFrame: number;
-  text: string;
-};
-
-export const secondsToFrame = (seconds: number, fps: number) =>
-  Math.round(seconds * fps);
-```
-
-Build scenes from audio timing instead of guessing durations. If voiceover has no timestamps, transcribe it first or estimate, then refine against the waveform.
-
-## Captions
-
-Use captions for social video, accessibility, and muted playback. Use high-contrast placement and keep captions inside platform-safe areas.
-
-```tsx
-export type WordTiming = {
-  word: string;
-  startFrame: number;
-  endFrame: number;
-};
-
-export const ActiveCaptions = ({words}: {words: WordTiming[]}) => {
+export const PhraseCaptions = ({cues}: {cues: readonly Caption[]}) => {
   const frame = useCurrentFrame();
-  const visible = words.filter(
-    (word) => frame >= word.startFrame - 4 && frame <= word.endFrame + 24,
-  );
-
+  const {fps, width, height} = useVideoConfig();
+  const ms = frame * 1000 / fps;
+  const cue = cues.find(item => item.startMs <= ms && ms < item.endMs);
+  if (!cue) return null;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: "10%",
-        right: "10%",
-        bottom: "9%",
-        display: "flex",
-        justifyContent: "center",
-        flexWrap: "wrap",
-        gap: 10,
-      }}
-    >
-      {visible.map((word, index) => {
-        const active = frame >= word.startFrame && frame <= word.endFrame;
-        return (
-          <span
-            key={`${word.word}-${index}`}
-            style={{
-              padding: "6px 12px",
-              borderRadius: 10,
-              background: active ? "#fff" : "rgba(0,0,0,0.55)",
-              color: active ? "#050505" : "#fff",
-              fontWeight: 900,
-              fontSize: 42,
-              lineHeight: 1,
-              textTransform: "uppercase",
-            }}
-          >
-            {word.word}
-          </span>
-        );
-      })}
+    <div style={{position: "absolute", bottom: height > width ? "19%" : "9%",
+      left: "9%", right: "9%", textAlign: "center", color: "#fff",
+      font: `bold ${Math.round(Math.min(width, height) * 0.054)}px/1.32 Arial, sans-serif`}}>
+      <span dir="auto" style={{backgroundColor: "rgba(12,14,17,0.92)",
+        padding: "0.08em 0.26em", whiteSpace: "pre-wrap", overflowWrap: "break-word",
+        boxDecorationBreak: "clone"}}>{cue.text}</span>
     </div>
   );
 };
 ```
 
-## Loudness Targets
+For a long transcript, index sorted cue starts or page by scene. Keep phrase layout stable while highlighting words. If using a word-level design, avoid rewrapping on every syllable. Preserve graphemes and shaping for joined scripts. Inspect long words, mixed scripts, punctuation, a speaker change and tight cuts.
 
-Use these practical targets when post-processing:
+## Move phrases with a recut
 
-- Voiceover: around `-16 LUFS`
-- Music under voice: roughly `-24` to `-20 LUFS`
-- Final social/web mix: avoid clipping; target true peak below `-1 dBTP`
-- YouTube upload audio: AAC, stereo, `48kHz` when possible
+Use the [retiming script](../scripts/retime-captions.mjs) for **one source dialogue track** with constant speed per cut. Here the interview runs at 25 fps. Retain seconds 12 to 18 and 24 to 27. A muted cutaway does not change the audible ranges. Save this example as `edit.json`.
 
-Use `npx remotion ffmpeg` or system `ffmpeg` for loudness normalization in the target project. Do not store processed media in this skill repository.
+```json
+{
+  "fps": 25,
+  "cues": [
+    {"startMs": 15010, "endMs": 16500, "text": "I heard the gate."},
+    {"startMs": 18600, "endMs": 19200, "text": "[pause]"},
+    {"startMs": 24200, "endMs": 26000, "text": "Then I saw her."}
+  ],
+  "cuts": [
+    {"fromFrame": 0, "durationInFrames": 150, "sourceInMs": 12000},
+    {"fromFrame": 150, "durationInFrames": 75, "sourceInMs": 24000, "playbackRate": 1}
+  ]
+}
+```
+
+```bash
+node path/to/skill/scripts/retime-captions.mjs edit.json "review captions"
+```
+
+Already have an SRT? Put only `fps` and `cuts` in `cuts.json`. Use numbered, non-overlapping plain UTF-8 blocks with `HH:MM:SS,mmm` times and a blank line between blocks. Multiline text works. Tags, HTML entities and positioning fields fail validation.
+
+```bash
+node path/to/skill/scripts/retime-captions.mjs cuts.json "review srt" "--srt=source phrases.srt"
+```
+
+At 30 fps, play the first second normally (30 frames) and the next at 2x (15 frames). A phrase at 0.6-1.6 s stays on screen from 0.6 to 1.3 s because its final 0.6 s takes 0.3 s. In `review.json`, its map row has `cut: 1`, `lastCut: 2`, `startFrame: 18` and `endFrameExclusive: 39`. `sourceCue` counts blocks from 1 in file order, even if the first index reads 107. Joining requires continuity in both clocks. Trimming either edge of the phrase still raises a clipping warning.
+
+Supply sorted, non-overlapping phrases and program cuts. Use positive `playbackRate` values. Each duration here is counted in **output frames**. Repeats and gaps are allowed. For overlapping dialogue, use separate lanes. For speed ramps, follow the [edit map](footage_editing.md) or transcribe the locked mix.
+
+The new folder contains `captions.json` for Remotion, `captions.srt`, `captions.vtt` and `review.json`. The first phrase runs from 3010 to 4500 ms, visible on frames 76 through 112. The middle cue drops out. The last starts at 6200 ms. Use program times once, outside the source trims.
+
+Read the report before delivery. It maps each cue back to its source index and lists its first frame and exclusive end. A clipped phrase retains the **whole original text**. Listen and fix the words or resegment that phrase. Check warnings for cues too short to display. The sidecars round to milliseconds. Inspect punctuation and any markup in the actual player.
+
+## Choose the delivery
+
+- **Burned in.** Test at playback size with destination controls visible. Adjust the example margins for the actual overlay. Avoid obscuring lips, labels, faces and actions.
+- **Selectable.** Export a requested SRT or WebVTT using program times. SRT uses comma milliseconds. WebVTT starts with `WEBVTT` and uses dots. Validate monotonic, positive intervals, intentional overlap, final cue and encoding. Open the sidecar in the destination player.
+- **Accessible.** Include meaningful sounds and speaker identification when needed. Plan space for descriptions of important visual facts, and provide a transcript or descriptions when requested. Review the [W3C media planning guidance](https://www.w3.org/WAI/media/av/planning/).
+- **Dubbed or localized.** Preserve a clean version without baked-in text when needed. Keep music and effects separate from dialogue. Recheck rhythm, meaning, safe areas and on-screen copy for every language.
+
+When local transcription is needed see [local transcription](local_ai_integration.md).

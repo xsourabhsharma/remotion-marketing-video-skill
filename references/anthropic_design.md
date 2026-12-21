@@ -1,5 +1,7 @@
 # Editorial Minimal Motion Reference
 
+For movement, interaction and sound in a product launch, start with the [reference breakdown](product_showcase.md). Use this page only for an editorial direction the brief actually needs.
+
 Use this file for tasteful, premium, text-led motion inspired by high-end AI and technology launch videos. Treat brand-specific aesthetics as inspiration only. Do not copy another company's logo, palette, typography, or protected identity.
 
 ## Visual Direction
@@ -15,7 +17,7 @@ Use this file for tasteful, premium, text-led motion inspired by high-end AI and
 
 ## Blur Fade Word Reveal
 
-```tsx
+```tsx file=BlurFadeWords.tsx
 import {Easing, interpolate, useCurrentFrame} from "remotion";
 
 export const BlurFadeWords = ({
@@ -26,7 +28,7 @@ export const BlurFadeWords = ({
   start: number;
 }) => {
   const frame = useCurrentFrame();
-  const words = text.split(" ");
+  const words = text.trim().split(/\s+/);
 
   return (
     <span>
@@ -59,10 +61,10 @@ export const BlurFadeWords = ({
 
 ## Abstract Data Morph
 
-Represent "messy to clear" transformation without media:
+For an example transformation, align irregular lines to a common grid.
 
-```tsx
-const rows = Array.from({length: 18}, (_, index) => ({
+```ts file=rows.ts
+export const rows = Array.from({length: 18}, (_, index) => ({
   id: index,
   startWidth: 80 + ((index * 37) % 240),
   endWidth: 220 + (index % 4) * 70,
@@ -78,4 +80,4 @@ Animate each row's `x`, `width`, `opacity`, and `borderRadius` from scattered li
 - Let premium typography breathe for at least `1.5-2s`.
 - Avoid bouncy springs unless the brand is playful.
 - Keep color accents purposeful.
-- Use blur as a reveal, not as a crutch for unfinished layout.
+- Test the words without blur first. Set the stagger so the last word has a full reading hold. This example tokenizes on whitespace. Use natural phrase groups for other scripts.

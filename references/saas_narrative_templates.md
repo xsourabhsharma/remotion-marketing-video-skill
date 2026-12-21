@@ -1,88 +1,31 @@
-# SaaS Narrative Templates
+# Product stories
 
-Use this file for high-conversion product demos, SaaS ads, AI tool launches, and app walkthroughs.
+Choose the moment the viewer would recognize in their own work. A useful proof can be a repaired file, a corrected row or a published page. If a statistic is unavailable, use the actual result. Never make up a testimonial or imply the duration of an edit equals measured product speed.
 
-## Template A: Problem to Product to Proof
+## Which opening earns attention?
 
-Best for landing-page videos and launch posts.
+| Viewer | First shot | Action | Evidence |
+| --- | --- | --- | --- |
+| Bookkeeper checking an import | A total and its source disagree. | Find a duplicate row and exclude it. | Return to the same two totals. They agree. |
+| Developer debugging a build | A specific assertion fails. | Reveal the small diff and rerun the same test. | The same test name passes. Mask tokens and private paths. |
+| Photographer comparing edits | A visibly tilted horizon. | Drag one guide along the water line. | Toggle before and after without changing scale. |
+| Listener editing an interview | Two peaks separated by a long gap. | Trim the pause. | Replay the gap with both voices intact. |
+| Viewer evaluating a writing tool | Two conflicting draft passages. | Ask a specific question using approved source material. | Match one sentence in the output back to its source. |
 
-Duration: `30-45s`
+These are fictional briefs. Replace their behavior with verified product behavior. For early concepts, use an explicitly illustrative diagram.
 
-1. Problem hook: name the pain in one line.
-2. Product reveal: show the product solving it.
-3. Mechanism 1: demonstrate the first input or action.
-4. Mechanism 2: show automation or transformation.
-5. Proof: metric, before/after, saved time, quality lift, or generated result.
-6. CTA: product name, tagline, action.
+## Choose an arc
 
-Motion:
+**One feature, 6 to 15 seconds.** Spend the opening on one concrete state. Use one gesture and let the result hold. A name or next step may be enough to close. For a homepage loop return to the first state without a disruptive reset.
 
-- Problem uses restrained text and subtle background tension.
-- Reveal uses browser shell or hero UI entering with camera push.
-- Mechanisms use cursor/tap and UI state changes.
-- Proof uses number ticker, comparison, or check sequence.
+**Workflow, 20 to 45 seconds.** Start with a result worth understanding, step back to the input and follow one identifiable object through the workflow. A wide view establishes geography. Cut in only for new information. Avoid touring every navigation tab.
 
-## Template B: Mini Tutorial
+**Tutorial or evaluation, as long as needed.** Preserve prerequisites and intermediate states. If a wait is shortened, communicate that. End on the saved artifact or a way to verify success. For a direct tutorial, skip the ad copy.
 
-Best for social posts and "how it works" clips.
+**No product screens yet.** Identify a physical rule specific to the idea. Reconciliation might align two columns. Routing might follow one package. Mark the illustration and avoid suggesting that a concept is already available.
 
-Duration: `15-30s`
+## Improve the weak version
 
-1. Time promise: "Build X in 20 seconds" or equivalent.
-2. Input: paste, upload, connect, select, or ask.
-3. Action: AI/process/workflow runs.
-4. Output: useful result appears.
-5. CTA: save, try, install, book, or join.
+"The future of editing" over a generic dashboard could sell almost anything. Try a selection that fills the screen as the copy asks "Too long?" Follow the end handle as it moves, let the visible duration change and play back the exact edit. Drop the question if the gap already communicates the problem.
 
-Motion:
-
-- Every beat needs a visible cause and effect.
-- Keep each step under `5s`.
-- Use captions when voiceover exists or platform is likely muted.
-
-## Template C: Workflow Transformation
-
-Best for complex dashboards, B2B tools, and AI operations products.
-
-Duration: `45-75s`
-
-1. Show current manual workflow.
-2. Highlight friction: scattered data, slow review, low score, manual tabs.
-3. Introduce product as an operating layer.
-4. Show three connected automations.
-5. Reveal final dashboard/result.
-6. Close with quantified impact.
-
-Motion:
-
-- Use "chaos to order" layout transitions.
-- Make data streams converge into cards, charts, or decisions.
-- Use camera movement to tie steps into one workflow.
-
-## Template D: Pure Motion Graphics Explainer
-
-Best when there is no UI yet.
-
-Duration: `20-60s`
-
-1. Abstract problem.
-2. System model.
-3. Transformation.
-4. Outcome.
-5. CTA or final statement.
-
-Visual motifs:
-
-- Nodes becoming a graph.
-- Lines becoming a structured grid.
-- Text fragments becoming a clear sentence.
-- Noise becoming signal.
-- Manual steps collapsing into one control.
-
-## Beat Writing Rules
-
-- Write all beats before creating components.
-- Target one verb per beat: connect, analyze, generate, approve, publish.
-- Keep each visual tied to a product promise.
-- Use proof beats to break up purely aspirational language.
-- Show the result earlier than feels comfortable; polish can follow.
+For each shot, name what the viewer now knows that they could not see in the previous shot. If the answer is only a new adjective, merge or remove the shot. For a requested CTA, use a real next action and a verified destination.

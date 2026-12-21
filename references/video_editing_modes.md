@@ -1,140 +1,45 @@
-# Video Editing Modes Reference
+# Choose the cut by the job
 
-Use this file when adapting the workflow to different kinds of video. Pick the relevant mode and load other references only as needed.
+Start with the constraint that will ruin the piece if ignored. A format such as "vertical" describes the frame. It tells you little about the story. Combine rows for hybrids. Read the relevant section and leave the rest.
 
-## Motion Graphics Explainer
+## Footage first
 
-Use for abstract ideas, workflows, systems, data, AI, finance, infrastructure, or product concepts without real footage.
+| Job | First decision | Edit to try | Failure to look for |
+| --- | --- | --- | --- |
+| Fiction, comedy, short film | Whose experience are we inside? | Cut to the listener just before the crucial word. Try a later cut that lets the reaction land in silence. | A cut explains the joke, a look reverses direction, or a suspenseful pause has vanished. |
+| Interview, podcast, talking head | Which complete thought can stand on its own? | Assemble a radio cut. Keep the qualifying phrase. Use a reaction or relevant cutaway across a necessary edit. | A clipped consonant, false reaction, abrupt ambience change or misleading quote. |
+| Documentary, reportage, history | What does each source actually establish? | Anchor time and place, pair claims with dated evidence, identify archive, reconstruction and uncertainty. | Footage implies an event it never documented. A sound added for drama changes the facts. |
+| Event, wedding, travel, memoir | What detail belongs only to this occasion? | Let a personal sound lead into an establishing shot. Return to a hand, place or object after something has changed. | A generic montage crowds out the person or loses chronology. |
+| Sport, dance, game or performance | Where is the decisive contact, input or turn? | Establish geography. Preserve anticipation and aftermath. Label and motivate a replay. | A speed change hides contact, reverses direction or implies a different outcome. |
+| Tutorial, recipe, screen capture | What must the viewer be able to repeat? | Preserve setup, hands or cursor, action, then the expected state. Compress waits visibly. | A required step, ingredient, menu path or error recovery disappears. |
+| Trailer, teaser, fan edit | What question can the last image leave open? | Start on consequence, interrupt the explanation and return to one sound. Use material the user can edit. | Giving away the reveal, invented dialogue or an unmotivated crescendo. |
+| Multicamera, webinar, lecture | Which track is the audio master? | Sync sources to a clap or common phrase. Check drift near the end. Change angle on intent. Keep slides long enough to read. | Doubled mics, changing eye lines or slides out of sync. |
 
-Plan:
+For source selection, retiming, cleanup and sound continuity read [footage editing](footage_editing.md).
 
-- Define a visual metaphor: chaos to order, bottleneck to flow, raw input to polished output, manual steps to automation.
-- Build procedural shapes, grids, text masks, SVG paths, charts, particles, and 3D only when it helps understanding.
-- Keep copy sparse and legible.
-- Use transitions that carry meaning: merge, split, reveal, scan, trace, zoom, connect.
+## Original pictures, narration or mixed media
 
-Quality checks:
+| Job | First decision | Construct the shot | Verify |
+| --- | --- | --- | --- |
+| Product demo, app, software launch | What can a viewer see change? | Begin with the useful output or the friction. Follow a real action to its result. Use a CTA only if wanted. | Actual capability, legible control and result, no unsupported claims. |
+| Ad, creator post, social short | What earns the first second on this feed? | Test a product detail against an outcome-led opening. Write for mute when appropriate. Preserve required disclosures. | Sound-off comprehension, app overlays, truthful offer and a next action. |
+| Education, science, explainer | What wrong prediction should the viewer correct? | Let them guess. Change one variable while keeping geometry stable. Pause on the answer. | Units, assumptions and intermediate reasoning survive the edit. |
+| Data journalism, maps, finance | What comparison does the evidence support? | Put source, units, dates and scale on screen. Animate the same marks across states. Mark estimates and missing data. | Recompute a value. Avoid false interpolation, cropped axes, implausible routes or invented boundaries. |
+| Titles, credits, brand ident | Which visual rule could carry the whole piece? | Let letter spacing, image scale or reveal behavior express the idea. For credits work backward from actual names and reading time. | Correct spellings, ordering, contrast and enough time to read. |
+| Music, lyrics, dance visualizer | Where does a musical phrase change? | Set markers from the actual recording. Give the chorus a new scale, density or camera rule. Keep long notes still when effective. | Lyrics are supplied or cleared, syllables align, and rhythm survives between downbeats. |
+| Animated story or character | What does the character want, and where is their weight? | Block poses, anticipation, contact, follow-through and a reaction. Keep eye lines, scale and model identity consistent. | Feet slide, a hand misses the prop or the action has no consequence. |
+| Abstract loop or visual art | What should the viewer discover on a second viewing? | Give the system a rule and one exception. Use periodic motion in position, light and texture. | Last-to-first velocity and audio are continuous. Avoid duplicating the first frame at the end. |
+| 3D, architecture or hardware | Which spatial fact needs depth? | Establish scale and light. Stage one camera path around a detail, cutaway or material change. | Silhouette, contact shadows, focal distance, plausible reflections and stable rendering. |
+| Slideshow, portfolio, photo essay | What relationship links the images? | Match lines or gaze across the cut. Use movement only to discover something in an image. | Crops respect faces and text. Vary holds according to information density. |
+| Repeatable variants, localization | What must stay constant between outputs? | Separate input data from direction. Reflow lines and replace shots for each size. Derive duration from the actual content. | Longest string, smallest frame, missing optional field, right-to-left text, first and last record. |
 
-- Every abstract motion has narrative purpose.
-- Main text stays readable for at least `1.2-2s`.
-- Fast particles, flashes, or camera shakes do not strobe.
+For ideas that depend on motion, see [motion direction](motion_direction.md). For a genre absent here, identify the main source of time, what the viewer should track, what may be changed, what must stay true and how the piece ends. Start with the closest row, then discard its irrelevant conventions.
 
-## Product Demo or SaaS Promo
+Read [one worked cut per row](worked_briefs.md) for time, sound, adaptation and a failure to test.
 
-Use for software, websites, apps, AI tools, dashboards, and launch videos.
+## A few briefs with different answers
 
-Plan:
-
-- Show the user problem or desired outcome in the first `2s`.
-- Reveal the product by `3-6s`.
-- Demonstrate cause and effect with cursor/tap interaction.
-- Show proof: result screen, before/after, metric, saved time, or user-ready output.
-- End with product name and CTA.
-
-Use code-first UI when assets are missing; use real screenshots or recordings when the user provides them.
-
-## Screen Recording Edit
-
-Use for tutorials, app walkthroughs, course clips, and demos made from captured UI.
-
-Plan:
-
-- Ask for source recordings and target trim points.
-- Clean the timeline: remove dead time, speed up waits, zoom into key controls, add callouts, hide sensitive content.
-- Use captions and chapter labels for clarity.
-- Add cursor highlights only where the real cursor is hard to follow.
-
-Use Remotion for overlays, zooms, captions, and compositing. Use FFmpeg for rough trimming or extraction when faster.
-
-## Social Short or Ad
-
-Use for TikTok, Reels, Shorts, X, LinkedIn, and paid social.
-
-Plan:
-
-- Hook in the first `1-2s`.
-- One idea per scene.
-- Large typography, safe areas, and high contrast.
-- Captions for muted playback.
-- Rhythm every `1-3s`: cut, zoom, text reveal, result change, or sound hit.
-- CTA matched to platform: follow, try, install, book, save, comment, or watch.
-
-Check mobile legibility by still-rendering dense caption frames and previewing at reduced size.
-
-## Kinetic Typography
-
-Use for quote videos, voiceover-led explainers, manifesto videos, lyric-style typography without copyrighted lyric reproduction, and announcement clips.
-
-Plan:
-
-- Time text to voiceover or beat markers.
-- Break script into short phrase groups.
-- Use hierarchy: anchor word, support phrase, micro label.
-- Keep layout stable enough to read.
-- Use masks, tracking, scale, and camera moves with restraint.
-
-Avoid showing too much text at once. Transcribe voiceover when timestamps are missing.
-
-## Real-Footage or Cinematic Edit
-
-Use for footage-based promos, event recaps, interviews, testimonials, tutorials, and b-roll edits.
-
-Plan:
-
-- Build an edit decision list from source clips.
-- Choose pacing: montage, narrative, interview-led, tutorial, or teaser.
-- Trim dead air.
-- Stabilize story with lower thirds, captions, labels, and scene cards.
-- Use color correction or LUTs in FFmpeg or the source editor when needed.
-- Keep audio continuity stronger than visual novelty.
-
-Remotion is strongest for graphics, overlays, captions, layout, compositing, and programmatic variants. Use FFmpeg for media extraction, conversion, loudness, and final compatibility passes.
-
-## Podcast, Interview, or Talking-Head Clip
-
-Use for repurposing long audio/video into short clips.
-
-Plan:
-
-- Identify the strongest hook sentence.
-- Use transcript-driven cuts.
-- Add speaker labels only when needed.
-- Use active-word captions and subtle emphasis.
-- Reframe to vertical with face-safe crop if allowed by source framing.
-- Add b-roll or motion graphics only when it clarifies the point.
-
-## 3D, Data, and Technical Visualization
-
-Use when spatial understanding, product architecture, data flow, or premium motion language matters.
-
-Plan:
-
-- Use `@remotion/three`, SVG, or Canvas for deterministic visuals.
-- Keep camera motion purposeful.
-- Use labels and callouts so the viewer understands the model.
-- Avoid decorative 3D that competes with the message.
-
-## Captioning and Localization
-
-Use for subtitle-only jobs, accessibility, social clips, and translated versions.
-
-Plan:
-
-- Generate or import word timings.
-- Keep captions inside safe areas.
-- Split long lines.
-- Avoid covering faces, UI controls, or legal text.
-- Still-check crowded frames.
-
-## Render or Debug Task
-
-Use when the user only needs export, broken preview, package mismatch, media loading, or render troubleshooting.
-
-Plan:
-
-- Reproduce the issue.
-- Check package versions and composition IDs.
-- Render stills before full renders.
-- Use short frame ranges for diagnostics.
-- Probe final output metadata.
-
+- **"Make the interview shorter."** Start at the first complete sentence carrying the argument. Compare source and cut transcripts. Leave the interviewer's question if the response needs it.
+- **"Make a festival teaser from the same interview."** Try the most intriguing sound over a closed venue, then the speaker, then the room in use. The line must still mean what it meant in context.
+- **"Turn it into a silent exhibit loop."** Lead with an image and a concise attributed quote. Give arrivals midway a way to orient themselves. Remove the spoken hook and test three consecutive loops.
+- **"Fix the audio only."** Keep picture frames as delivered. Repair or replace the track, check sync at both ends and compare video stream properties. Avoid adding a story structure.

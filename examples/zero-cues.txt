@@ -1,0 +1,132 @@
+[
+  [
+    0.38,
+    3.42,
+    "How much can a zero tell you?"
+  ],
+  [
+    3.55,
+    7.65,
+    "Two huge questions in maths\nturn on this little number."
+  ],
+  [
+    8,
+    11.65,
+    "Start with primes.|Two, three, five, seven."
+  ],
+  [
+    11.9,
+    15.7,
+    "Look at the gaps.|They grow, then shrink again."
+  ],
+  [
+    16,
+    19.84,
+    "A function called zeta encodes\nhow those primes are spread out."
+  ],
+  [
+    20,
+    23.86,
+    "A zero is an input\nthat makes the output zero."
+  ],
+  [
+    24.2,
+    27.67,
+    "Each chime marks one.|Watch where they land."
+  ],
+  [
+    28.08,
+    31.8,
+    "Different heights.|Always halfway across."
+  ],
+  [
+    32,
+    35.87,
+    "Riemann predicted this\nfor every nontrivial zero."
+  ],
+  [
+    36,
+    39.83,
+    "In November, a formally verified\nproof was announced."
+  ],
+  [
+    40,
+    43.72,
+    "Now for a different puzzle.|Draw this curve."
+  ],
+  [
+    44,
+    47.65,
+    "Every point on it solves this equation."
+  ],
+  [
+    48,
+    52.1,
+    "Keep points where both coordinates\nare fractions or whole numbers."
+  ],
+  [
+    52.28,
+    55.76,
+    "Here's one. A quarter,\nand minus three eighths."
+  ],
+  [
+    56,
+    59.9,
+    "You can add these points.|Rank counts independent ways\nto keep going."
+  ],
+  [
+    60,
+    63.9,
+    "Think of a line for rank one,\na grid for rank two."
+  ],
+  [
+    64,
+    67.91,
+    "On a five-hour clock,\nseven steps land on two."
+  ],
+  [
+    68,
+    71.94,
+    "Use that clock for both coordinates.|Seven pairs work."
+  ],
+  [
+    72,
+    75.91,
+    "Counts from prime-sized clocks\nbuild the curve's L-function."
+  ],
+  [
+    76,
+    79.91,
+    "Now count how many times\ns minus one appears."
+  ],
+  [
+    80,
+    83.78,
+    "One gives a simple zero.|Two give a double zero."
+  ],
+  [
+    84,
+    87.87,
+    "Birch and Swinnerton-Dyer predicted\nthat count equals the rank."
+  ],
+  [
+    88,
+    92.24,
+    "OpenAI reports a proof for every\nelliptic curve over the rationals."
+  ],
+  [
+    92.45,
+    95.95,
+    "The full formula also asks\nfor the first nonzero coefficient."
+  ],
+  [
+    96.08,
+    99.72,
+    "Where are zeta's nontrivial zeros?"
+  ],
+  [
+    100,
+    103.48,
+    "And how many times does\nthe L-function vanish at one?"
+  ]
+]

@@ -36,9 +36,7 @@ Symptoms:
 Fix:
 
 ```bash
-npm view remotion version
-npm ls remotion
-npm ls @remotion/transitions
+npx remotion versions
 ```
 
 Align every `remotion` and `@remotion/*` package to the same exact version. Prefer `npx remotion add <package>`.
@@ -52,13 +50,13 @@ Check:
 - `staticFile("path/from/public.ext")` is used.
 - No local media files were added to this skill repository.
 
-Use `<OffthreadVideo>` for frame-accurate server-side video rendering when not targeting client-side web renderer. Use `Video` from `@remotion/media` for client-side rendering scenarios.
+Use `Video` from `@remotion/media` in supported projects. Check decoder support in the target environment. Existing server-side projects may use `<OffthreadVideo>`.
 
 ## Audio Out of Sync
 
 Fix:
 
-- Wrap audio in `Sequence from={frame}` for global timing.
+- Set the audio start once. Keep its frame relative to its parent. If speech is already part of a video, avoid mixing the same track twice.
 - Drive scene timings from transcript/voiceover beats.
 - Avoid guessing long VO durations.
 - Render a short range around the sync point.
@@ -83,12 +81,12 @@ Fix:
 - Avoid giant shadows, blur filters, and full-canvas 3D unless needed.
 - Preload media for Studio playback with `@remotion/preload` when preview stutters.
 
-## Final QA Command Set
+## An overlay or insert never appears
 
-```bash
-npx remotion still ProductVideo --frame=0 --scale=0.25
-npx remotion still ProductVideo --frame=90 --scale=0.25
-npx remotion render src/index.ts ProductVideo out/check.mp4 --frames=0-180 --scale=0.5
-npx remotion render src/index.ts ProductVideo out/final.mp4 --codec=h264
-npx remotion ffprobe -v quiet -print_format json -show_format -show_streams out/final.mp4
-```
+- Check opacity, parent clipping and sequence-local time before changing the camera.
+- A flex column can place a second full-height video below the master. Use a shared positioned wrapper, absolute layers and explicit boundaries. Check the first and last frames of the insert.
+- With a speed-adjusted video, confirm whether a duration is source time or program time. See [footage editing](footage_editing.md).
+
+## A problem happens only in the encode
+
+Compare the same source, props and frame in Studio, a still and the decoded movie. Check media readiness, font substitution, color conversion and compression. Simplify one effect or media layer at a time. Preserve the failing command and smallest reproducing range. Use the [review commands](preview_approval_loop.md) and follow [delivery checks](ffmpeg_export_pipeline.md) only for the requested output.

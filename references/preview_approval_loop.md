@@ -1,95 +1,33 @@
-# Preview and Approval Loop Reference
+# Preview and approval
 
-Use this file whenever building or substantially changing a video. The agent must make preview review easy before final render.
+Start from the requested stage. A review-only brief ends with notes. For new creative work, make the draft easy to see and revise. For an already approved project with a direct export request, check the existing cut and export to the requested new path. Do not ask the user to repeat a decision.
 
-## Studio Preview
+## Review options
 
-Start Remotion Studio from the target project:
-
-```bash
-npx remotion studio --port=3000
-```
-
-If the port is busy, let Remotion choose a free port or set another one:
+From the target project, use its preview script or start Studio.
 
 ```bash
-npx remotion studio --port=3001
+npx remotion studio src/index.ts --no-open
 ```
 
-Use the project package manager script when present:
+Use the URL it actually prints. Open the requested composition if a browser is available. Check playback, the console, asset loading, controls and timing. Follow local network rules and use loopback only for private work. If safe local preview isn't available, inspect real stills and short renders instead. Do not claim a server is running once it stops or give a remote user a localhost URL as their only review.
+
+These commands assume `src/index.ts` and `ProductVideo` from [setup](project_setup.md). Adapt them after listing the project compositions. Use new output paths. With a props file use the same props for preview, stills and export.
 
 ```bash
-npm run dev
-pnpm dev
-bun run dev
+npx remotion still src/index.ts ProductVideo out/open.png --frame=0 --scale=0.5
+npx remotion still src/index.ts ProductVideo out/end.png --frame=-1 --scale=0.5
+npx remotion render src/index.ts ProductVideo out/review.mp4 --frames=45-119 --codec=h264 --scale=0.5
 ```
 
-Open the localhost URL in the browser and inspect the selected composition. Prefer the in-app browser when available. Reload after code changes if hot reload misses an update.
+The CLI range includes both 45 and 119. That's 75 frames, or 2.5 seconds at 30 fps. Stay inside the actual composition. On supported versions you can sample individual frames with `--frames=0,59,60,104,105,179` and an image output directory.
 
-## Browser Inspection
+## Judge the work
 
-Check:
+- **Before playback.** Inspect frame zero, last frame, the densest caption, the smallest label, the fastest move and both sides of each risky join. Include a midpoint of a transition because endpoint checks miss collisions.
+- **During playback.** Watch once at normal speed. Where did your eye go? What changed? Would the viewer understand, feel or remember the intended moment? If not, revise that moment before adding polish.
+- **Sound.** Listen to speech alone, then the mix. Check cue sync, drifts, silence and tails. If you can only measure audio, state that. Inspect a silent version when sound-off viewing matters.
+- **Format.** View at intended size and with likely overlays. Check portrait and wide independently. For loops inspect several cycles. For templates test the longest text and a missing optional input.
+- **After a change.** Recheck its neighbors. Compare untouched sections with the prior cut. Preserve a way back.
 
-- Composition is visible in the sidebar.
-- Canvas is not blank.
-- Representative frames render without runtime errors.
-- Layout fits the target aspect ratio.
-- Text does not overlap or overflow.
-- Captions stay inside safe areas.
-- Cursor/tap targets align with visible UI.
-- Audio controls and video media load when expected.
-- Browser console has no blocking errors.
-
-Use screenshots for visual confirmation when layout matters. Use console logs only to diagnose errors, not as the main quality signal.
-
-## Fast Render Checks
-
-Still renders are allowed before user approval:
-
-```bash
-npx remotion still ProductVideo --frame=0 --scale=0.25
-npx remotion still ProductVideo --frame=90 --scale=0.25
-npx remotion still ProductVideo --frame=-1 --scale=0.25
-```
-
-Short draft ranges are allowed for sync and motion QA:
-
-```bash
-npx remotion render src/index.ts ProductVideo out/check.mp4 --frames=0-180 --scale=0.5 --codec=h264
-```
-
-Label these as draft checks. Do not treat them as final delivery.
-
-## User Review Message
-
-When ready for review, report:
-
-```md
-Preview is running at: http://localhost:<port>
-Composition: <composition-id>
-Checked frames: <list>
-Draft range checked: <timestamp range or none>
-Remaining choices: <music/copy/export/path/etc.>
-Final render path proposed: <path>
-```
-
-Ask for approval only when the next step is the complete final render, or when a missing asset blocks progress.
-
-## Final Render Approval
-
-Before final render, require:
-
-- User approval of the preview.
-- Confirmed output path.
-- Confirmed export format or platform preset.
-- Confirmation that any user-provided assets may be included in the render.
-
-After approval, run the final render and probe the file:
-
-```bash
-npx remotion render src/index.ts ProductVideo out/final.mp4 --codec=h264
-npx remotion ffprobe -v quiet -print_format json -show_format -show_streams out/final.mp4
-```
-
-If QA fails, fix and re-preview the affected section before replacing the approved final output.
-
+Deliver a playable file or accessible review, checked moments and remaining decisions. When a requested review requires the full piece, identify the review copy clearly. Before the complete master, confirm preview approval, format and destination. A request to publish, contact anyone or spend money is a separate decision. After export follow [delivery checks](ffmpeg_export_pipeline.md).

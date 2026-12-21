@@ -1,107 +1,39 @@
-# Research Sources and Current Notes
+# Source map
 
-Use this file to understand why the skill recommends its current workflow. Verify current versions again before making architecture-sensitive package decisions.
+Read the page that resolves the current decision. Verify the version in the target project first. A studio example is a creative reference, not a technical requirement.
 
-## Current Checks
+## Implementation
 
-- Checked on `2026-05-03`: `npm view remotion version` returned `4.0.456`.
-- Checked on `2026-05-03`: `@remotion/transitions`, `@remotion/preload`, `@remotion/media-utils`, `@remotion/motion-blur`, `@remotion/light-leaks`, `@remotion/sfx`, `@remotion/animated-emoji`, and `@remotion/tailwind-v4` also returned `4.0.456`.
+| Question | Primary reference |
+| --- | --- |
+| How do I create or inspect a project? | [Getting started](https://www.remotion.dev/docs/), [versions](https://www.remotion.dev/docs/cli/versions), [adding packages](https://www.remotion.dev/docs/cli/add) |
+| What clock am I on? | [Timing and trimming](https://www.remotion.dev/docs/timing), [local frames](https://www.remotion.dev/docs/use-current-frame), [Sequence](https://www.remotion.dev/docs/sequence), [transition duration](https://www.remotion.dev/docs/transitions/transitionseries) |
+| What should be calculated from input? | [Dynamic metadata](https://www.remotion.dev/docs/calculate-metadata), [staticFile](https://www.remotion.dev/docs/staticfile) |
+| How should I place media and captions? | [Video](https://www.remotion.dev/docs/media/video), [Audio](https://www.remotion.dev/docs/media/audio), [Caption](https://www.remotion.dev/docs/captions/caption), [optional faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| How do I check the result? | [Studio](https://www.remotion.dev/docs/cli/studio), [still](https://www.remotion.dev/docs/cli/still), [render](https://www.remotion.dev/docs/cli/render), [transparent outputs](https://www.remotion.dev/docs/transparent-videos), [ffprobe](https://www.remotion.dev/docs/cli/ffprobe) |
+| Is this a precise trim or a stream copy? | [FFmpeg seeking and stream selection](https://ffmpeg.org/ffmpeg.html), [filters including ebur128 and loudnorm](https://ffmpeg.org/ffmpeg-filters.html) |
+| What does the destination require? | [YouTube encoding](https://support.google.com/youtube/answer/1722171), [Shorts](https://support.google.com/youtube/answer/15424877), [LinkedIn ads](https://www.linkedin.com/help/linkedin/answer/a424737) |
 
-## Remotion Sources
+## Creative and editorial practice
 
-- Remotion installation docs: https://www.remotion.dev/docs/
-  - `npx create-video@latest --yes --blank my-video`
-  - `bun create video` is supported.
-  - Official docs were last updated May 1, 2026 when checked.
+- [Reference notes](reference_direction.md) record the shots studied on X, Pinterest and YouTube, with timestamps and original applications.
+- [Ordinary Folk](https://www.ordinaryfolk.co/process) discusses the path from script to animatic and sound. [DIA](https://www.dia.studio/about) explores typography as a moving identity. Compare their approaches when deciding what should stay consistent in a series.
+- [Motionographer's F5 process interview](https://motionographer.com/2015/05/04/process-making-the-f5-opening-titles-with-block-tackle/) offers a music-led approach. [Frame.io on silence](https://blog.frame.io/2017/05/08/edit-with-silence/) is useful for a dialogue edit.
+- [Adobe on split edits](https://www.adobe.com/my_ms/creativecloud/video/discover/j-cut-and-l-cut.html) and [StudioBinder on match cuts](https://www.studiobinder.com/blog/match-cuts-creative-transitions-examples/) distinguish sound, action and graphic connections.
+- [RTDNA on editorial integrity](https://www.rtdna.org/video-and-audio-editing) addresses meaning in factual footage. [W3C's media guide](https://www.w3.org/WAI/media/av/planning/) covers planning captions, transcripts and visual descriptions.
 
-- Remotion Studio CLI: https://www.remotion.dev/docs/cli/studio
-  - `npx remotion studio` starts the Studio.
-  - `npx remotion preview` is an alias.
-  - `--port` sets the local HTTP server port.
-  - `--no-open` prevents automatic browser opening.
+- [Aardman's directors on wordless staging](https://www.awn.com/animationworld/aardman-baaack-cinemas-shaun-sheep-movie) describe testing which actions are understandable without speech. Compare the reaction with and without a line.
+- [The editors of a racing film](https://blog.frame.io/2023/09/07/the-rough-cut-editing-gran-turismo/) discuss compressing a race while preserving clarity. For documentary assembly compare [a radio cut](https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/) with the picture edit.
+- [Heer and Robertson](https://www.microsoft.com/en-us/research/publication/animated-transitions-in-statistical-data-graphics/) studied transitions in statistical graphics. Test whether someone can follow the same value as the chart changes. For [task-dependent gaze](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502321/), consider what viewers are trying to find at a cut.
+- [Universal Everything](https://www.universaleverything.com/art/transfiguration-2024) keeps a gesture legible through material changes. [XK Studio](https://xk.studio/project/Issey-Miyake-Le-Sel-d-Issey) builds movement from a physical phenomenon. [Panoply](https://panoply.co.uk/cases/f7) uses particles to stage a product reveal. Use these to choose an action or material that belongs to the new subject.
 
-- Remotion fundamentals: https://www.remotion.dev/docs/the-fundamentals
-  - Video metadata is width, height, fps, and duration.
-  - Frame numbers start at `0`.
-  - `useVideoConfig()` exposes composition metadata.
+- [Material Music](https://millihertz.net/material-music) explores audible differences between physical materials as the timing shifts. [Polyrhythms](https://www.youtube.com/watch?v=wQWQUc8CCa0) visualizes the relation between three and four. In [Cadence](examples.md#cadence), try identifying each part by ear, then compare with the actual plunger motion.
 
-- Remotion animation docs: https://www.remotion.dev/docs/animating-properties
-  - Use `useCurrentFrame()`, `interpolate()`, and `spring()`.
-  - Avoid CSS transitions/animations because rendering is frame-based.
+## Related open skills
 
-- `Sequence` docs: https://www.remotion.dev/docs/sequence
-  - `Sequence` shifts child frame time.
-  - `durationInFrames` unmounts children after the range.
-  - `layout="none"` is needed for inline or special contexts such as Three.
+These are comparisons for maintainers. The skill works independently.
 
-- `staticFile()` docs: https://www.remotion.dev/docs/staticfile
-  - Use `staticFile()` for files in the target project's `public/` folder.
-  - The `public/` folder belongs beside the Remotion `package.json`.
-
-- `<OffthreadVideo>` docs: https://www.remotion.dev/docs/offthreadvideo
-  - Uses FFmpeg to extract exact frames outside the browser during rendering.
-  - Not supported in client-side rendering; use `Video` from `@remotion/media` for web renderer use cases.
-
-- Remotion render CLI: https://www.remotion.dev/docs/cli/render
-  - `npx remotion render <entry-point> <composition-id> <output-location>`.
-  - Windows shells should use a props JSON file rather than inline JSON.
-  - Concurrency supports integer or percentage values.
-  - `--frames` can render a still or frame range for draft checks.
-
-- Remotion still CLI: https://www.remotion.dev/docs/cli/still
-  - `npx remotion still <entry-point> <composition-id> <output-location>` renders one frame.
-  - `--frame` chooses the frame; negative values such as `-1` are allowed for the last frame in current docs.
-
-- Remotion encoding guide: https://www.remotion.dev/docs/encoding
-  - H.264 is the default and usually the safest social/web codec.
-  - CRF controls quality for common codecs.
-  - Hardware acceleration exists from Remotion `4.0.228`.
-
-- Remotion package docs: https://www.remotion.dev/docs/transitions
-  - Official package docs recommend keeping `remotion` and `@remotion/*` versions equal and removing `^` ranges.
-  - `@remotion/transitions` provides `TransitionSeries`.
-
-- Official Remotion Agent Skills: https://www.remotion.dev/docs/ai/skills and https://github.com/remotion-dev/skills
-  - Remotion maintains an official skills repository for AI agents.
-  - The official skill routes advanced topics into rule files.
-
-## Platform and Motion Sources
-
-- YouTube Shorts policy: https://support.google.com/youtube/answer/15424877
-  - Square or vertical videos up to three minutes can be categorized as Shorts, with date-specific rules.
-
-- YouTube upload encoding settings: https://support.google.com/youtube/answer/1722171
-  - MP4 container, H.264 video, progressive scan, 4:2:0 chroma, AAC/Opus/Eclipsa audio, same frame rate as source, and `8 Mbps` for 1080p standard frame rate SDR uploads.
-
-- LinkedIn video ad specs: https://www.linkedin.com/help/linkedin/answer/a424737
-  - Landscape `16:9` recommends `1920x1080`.
-  - Vertical `9:16` maxes at `1080x1920`.
-  - Vertical `4:5` maxes at `1080x1350`.
-
-- Material motion guidance: https://m1.material.io/motion/duration-easing.html
-  - Motion should be fast enough not to create waiting, slow enough to understand.
-  - Durations should vary by distance and complexity.
-  - Natural motion uses smooth acceleration and deceleration.
-
-- Apple motion guidance: https://developer.apple.com/design/human-interface-guidelines/motion
-  - Motion should be purposeful, support understanding, and not become gratuitous or physically uncomfortable.
-
-## Skill Design Sources
-
-- Skill development best practice applied locally:
-  - Keep `SKILL.md` lean.
-  - Move details into `references/`.
-  - Use strong trigger phrases.
-  - Add validation scripts for repeatable checks.
-
-- Agent Skills specification: https://agentskills.io/specification
-  - `name` and `description` are required.
-  - Names use lowercase letters, numbers, and hyphens.
-  - Description should include concrete trigger keywords.
-  - Keep main `SKILL.md` concise and route detailed material to references.
-
-- skills.sh documentation: https://skills.sh/docs and https://skills.sh/docs/cli
-  - Install GitHub-hosted skills with `npx skills add owner/repo`.
-  - The CLI supports targeting agents such as Claude Code and Codex.
-  - skills.sh ranking is based on anonymous CLI install telemetry.
-  - Add a README badge with `https://skills.sh/b/owner/repo`.
+- [Official Remotion skills](https://github.com/remotion-dev/skills) cover framework-specific implementation. Check them for a specialized API or release change.
+- [Remotion Promo Video Factory](https://github.com/nyosegawa/skills/blob/main/skills/remotion-promo-video-factory/SKILL.md) separates product types and review passes. [Launch Video](https://github.com/Salhasanain/launch-video-skill/blob/main/skills/launch-video/SKILL.md) emphasizes continuity in software demos.
+- [Motion Designer](https://github.com/myceldigital/MG-Skills/blob/main/remotion-motion-designer/SKILL.md) looks at animation layers and rhythm. [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) connects shot choices with worked previews.
+- [Agent Skills specification](https://agentskills.io/specification) and [skills CLI](https://skills.sh/docs/cli) describe packaging and discovery. Preserve the public invocation name when updating this repository.
